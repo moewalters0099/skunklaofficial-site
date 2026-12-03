@@ -10,7 +10,11 @@
 </head>
 <body>
 <div id="setup">SKUNKLA article editor. Sign in with the authorized GitHub account to manage educational blog posts. <a href="./index.html">Setup details</a></div>
+<div id="github-same-tab" hidden><a href="/api/auth?flow=tab">Continue with GitHub in this tab</a></div>
+<p id="github-sign-in-status" role="status"></p>
 <noscript>JavaScript is required for the content editor.</noscript>
+<script>window.CMS_MANUAL_INIT = true;</script>
 <script src="https://unpkg.com/decap-cms@3.8.3/dist/decap-cms.js"></script>
+<script type="module" src="/admin/editor-oauth.js"></script>
 </body>
 </html>
