@@ -25,8 +25,27 @@ export async function onRequestGet({request,env}) {
   const payload=JSON.stringify({token:tokenResult.access_token,provider:"github"}).replace(/</g,"\\u003c");
   const html=`<!doctype html><html><head><meta charset="utf-8"><title>Completing sign-in</title></head><body><p>Completing secure sign-in…</p><script>
   const payload=${payload};
-  if(window.opener){window.opener.postMessage("authorization:github:success:"+JSON.stringify(payload),${JSON.stringify(ORIGIN)});window.close();}
-  else document.body.textContent="Return to the SKUNKLA editor and try signing in again.";
+  const origin=${JSON.stringify(ORIGIN)};
+  const opener=window.opener;
+  const status=document.querySelector("p");
+  if(!opener || opener.closed){
+    status.textContent="Return to the SKUNKLA editor and try signing in again.";
+  }else{
+    const ready="authorizing:github";
+    function completeSignIn(event){
+      if(event.source!==opener || event.origin!==origin || event.data!==ready) return;
+      window.removeEventListener("message",completeSignIn);
+      window.clearTimeout(timeout);
+      opener.postMessage("authorization:github:success:"+JSON.stringify(payload),origin);
+      window.close();
+    }
+    window.addEventListener("message",completeSignIn);
+    const timeout=window.setTimeout(()=>{
+      window.removeEventListener("message",completeSignIn);
+      status.textContent="The editor did not respond. Return to the SKUNKLA editor and try signing in again.";
+    },10000);
+    opener.postMessage(ready,origin);
+  }
   </script></body></html>`;
   return new Response(html,{headers:{"Content-Type":"text/html; charset=utf-8",...NO_STORE,"Set-Cookie":COOKIE+"=; HttpOnly; Secure; SameSite=Lax; Path=/api; Max-Age=0","Content-Security-Policy":"default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"}});
 }
