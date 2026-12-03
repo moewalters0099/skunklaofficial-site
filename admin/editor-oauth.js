@@ -23,24 +23,22 @@ if (returnedFromGitHub) {
 registeredBackend.init = (...args) => {
   const backend = initializeBackend(...args);
   const PopupAuthentication = backend.authComponent();
-  class EditorAuthentication extends PopupAuthentication {
-    componentDidMount() {
-      super.componentDidMount();
-      alternative.hidden = false;
-      const credentials = pendingCredentials;
-      pendingCredentials = undefined;
-      credentials?.then(result => {
-        if (result && this.active) this.props.onLogin(result);
-      });
-      this.active = true;
+  function EditorAuthentication(props) {
+    alternative.hidden = false;
+    const credentials = pendingCredentials;
+    pendingCredentials = undefined;
+
+    function onLogin(result) {
+      alternative.hidden = true;
+      return props.onLogin(result);
     }
 
-    componentWillUnmount() {
-      this.active = false;
-      alternative.hidden = true;
-      super.componentWillUnmount?.();
-    }
+    credentials?.then(result => {
+      if (result) onLogin(result);
+    });
+    return PopupAuthentication({ ...props, onLogin });
   }
+
   backend.authComponent = () => EditorAuthentication;
   return backend;
 };
