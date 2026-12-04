@@ -190,4 +190,8 @@ body:has(#nc-root header) #github-sign-in-status { display: none; }
     height: 75vh;
     height: 75dvh;
   }
+  #nc-root div:has(> a[href*="#/collections/"]:first-child + div + div:last-child) > div:last-child {
+    /* The mobile app header already shows the site link and account menu. */
+    display: none;
+  }
 }
