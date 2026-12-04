@@ -32,7 +32,8 @@ FOOTER = '''<footer class="blog-footer">
     <nav aria-label="Legal">
       <h2>Legal</h2>
       <ul>
-        <li><a href="#blog-site-notice">Website notice</a></li>
+        <li><a href="/terms-and-conditions.html">Terms and Conditions</a></li>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
       </ul>
     </nav>
     <nav aria-label="Company">
@@ -46,7 +47,7 @@ FOOTER = '''<footer class="blog-footer">
   </div>
   <div class="blog-footer-bottom">
     <small>© 2026 SKUNKLA. All rights reserved.</small>
-    <small id="blog-site-notice" tabindex="-1">Informational website · No online purchases or payments</small>
+    <small id="blog-site-notice">Informational website · No online purchases or payments</small>
   </div>
 </footer>'''
 INDEX_FOOTER = FOOTER.replace('aria-current="location"', 'aria-current="page"')
