@@ -232,3 +232,11 @@
 .blog-toc li::marker { color:#715712; font-weight:700; }
 .blog-toc a { color:inherit; text-decoration:underline; text-underline-offset:.15em; }
 .article-body [id^="guide-"] { scroll-margin-top:8rem; }
+
+.blog-sidebar .blog-categories li a { display:flex; align-items:center; min-height:44px; padding:8px; color:#29261e; text-decoration:none; }
+.blog-sidebar .blog-categories li a:hover { text-decoration:underline; }
+.blog-sidebar .blog-categories li a[aria-current="page"] { background:#f6e4a0; color:#3e2f06; font-weight:700; }
+#guide-clear-category:not([hidden]) { display:inline-flex; text-decoration:none; }
+.blog-no-results { padding:clamp(18px,4vw,26px); border:1px solid #dedad0; border-radius:20px; background:#fffaf0; }
+.blog-no-results p { margin:0 0 8px; }
+.blog-no-results a { color:#765800; font-weight:700; text-underline-offset:.2em; }
