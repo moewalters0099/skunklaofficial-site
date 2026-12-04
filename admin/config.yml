@@ -15,8 +15,8 @@ media_folder: assets/uploads
 public_folder: /assets/uploads
 collections:
   - name: journal
-    label: Journal articles
-    label_singular: Article
+    label: Blog posts
+    label_singular: Blog Post
     folder: content/journal
     create: true
     slug: "{{slug}}"
@@ -28,4 +28,5 @@ collections:
       - {label: Publication date, name: date, widget: datetime, format: "YYYY-MM-DD"}
       - {label: Summary, name: summary, widget: text}
       - {label: Cover image, name: cover, widget: image, required: false}
+      - {label: Category, name: category, widget: select, required: false, options: ["Edibles", "Flower", "Concentrates", "Vapes", "Buying Guides"]}
       - {label: Body, name: body, widget: markdown}
