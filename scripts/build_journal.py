@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "journal"
 OUTPUT = ROOT / "blog"
 START = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"index,follow\"><link rel=\"stylesheet\" href=\"../styles.css?v=20261110-brand5\">"
-HEADER = '<div class="announcement">WELCOME TO THE OFFICIAL SKUNKLA WEBSITE</div><header class="site-header"><a class="brand" href="../index.html"><img class="brand-image" src="../assets/skunk-logo-black.svg" alt="SKUNKLA"></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="/about">About</a><a href="./index.html">Blog</a><a href="../contact.html">Contact</a></nav></header>'
+HEADER = '<div class="announcement">WELCOME TO THE OFFICIAL SKUNKLA WEBSITE</div><header class="site-header"><a class="brand" href="../index.html"><img class="brand-image" src="../assets/skunk-logo-black.svg" alt="SKUNKLA"></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="/about">About</a><a href="/blog/">Blog</a><a href="../contact.html">Contact</a></nav></header>'
 FOOTER = (ROOT / "templates" / "blog-home-footer.html").read_text(encoding="utf-8").strip()
 FOOTER_STYLES = '<link rel="stylesheet" href="/assets/store-footer.css?v=2"><link rel="stylesheet" href="/assets/blog-home-footer.css">'
 
@@ -68,7 +68,7 @@ def main():
         title = escape(meta["title"])
         date = escape(meta.get("date", "")[:10])
         summary = escape(meta.get("summary", ""))
-        article = f'{START}<title>{title} | SKUNKLA Blog</title>{FOOTER_STYLES}</head><body>{HEADER}<main id="main"><article class="journal-article"><a href="./index.html">← Back to Blog</a><p class="kicker">{date}</p><h1>{title}</h1><p>{summary}</p><div class="article-body">{markdown(body)}</div></article></main>{FOOTER}</body></html>'
+        article = f'{START}<title>{title} | SKUNKLA Blog</title>{FOOTER_STYLES}</head><body>{HEADER}<main id="main"><article class="journal-article"><a href="/blog/">← Back to Blog</a><p class="kicker">{date}</p><h1>{title}</h1><p>{summary}</p><div class="article-body">{markdown(body)}</div></article></main>{FOOTER}</body></html>'
         (OUTPUT / (slug + ".html")).write_text(article, encoding="utf-8")
         posts.append((meta.get("date", ""), slug, title, summary, escape(meta.get("category", ""), quote=True)))
     posts.sort(reverse=True)
