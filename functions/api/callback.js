@@ -6,10 +6,25 @@ export async function onRequestGet({request,env}) {
   const url = new URL(request.url);
   const origin = oauthOrigin(request, env);
   if (!origin) return fail("Invalid origin");
+  const preview = origin === "https://editor-same-tab-oauth.skunklaofficial.pages.dev";
+  const diagnostic = event => {
+    if (preview) console.info("editor-oauth-preview", event);
+  };
+  if (url.searchParams.has("error")) {
+    diagnostic("github-authorization-error");
+    return fail("GitHub did not complete authorization. Start a fresh sign-in from the editor.");
+  }
   const code=url.searchParams.get("code"), state=url.searchParams.get("state");
-  if (!code || !state || !/^[0-9a-f]{64}$/.test(state)) return fail("Invalid or expired login request.");
+  if (!code || !state || !/^[0-9a-f]{64}$/.test(state)) {
+    diagnostic("missing-code-or-invalid-state");
+    return fail("Invalid or expired login request.");
+  }
   const sameTab = cookieValue(request, TAB_STATE) === state;
-  if (!sameTab && cookieValue(request, POPUP_STATE) !== state) return fail("Invalid or expired login request.");
+  if (!sameTab && cookieValue(request, POPUP_STATE) !== state) {
+    diagnostic(cookieValue(request, TAB_STATE) || cookieValue(request, POPUP_STATE) ? "state-mismatch" : "state-cookie-absent");
+    return fail("Invalid or expired login request.");
+  }
+  diagnostic(sameTab ? "same-tab-state-accepted" : "popup-state-accepted");
   const headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"skunklaofficial-admin"};
   const exchange=await fetch("https://github.com/login/oauth/access_token",{
     method:"POST",headers,
