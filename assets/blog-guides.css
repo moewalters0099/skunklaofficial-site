@@ -164,3 +164,26 @@
   font-weight: 700;
 }
 .blog-pages[hidden] { display: none; }
+
+/* Editorial cards and article pages */
+.blog-grid .feature { display:flex; flex-direction:column; overflow:hidden; padding:0; border-radius:20px; }
+.blog-grid .feature[hidden] { display:none; }
+.blog-media { display:grid; place-items:center; aspect-ratio:8/5; width:100%; overflow:hidden; background:#f7f4eb; }
+.blog-media img,.blog-grid .blog-media img { display:block; width:100%; height:100%; padding:0; border-radius:0; background:transparent; object-fit:cover; }
+.blog-media-logo img,.blog-grid .blog-media-logo img { width:62%; height:auto; object-fit:contain; }
+.blog-card-copy { display:flex; flex-direction:column; flex:1; padding:clamp(18px,3vw,26px); }
+.blog-meta { display:flex; flex-wrap:wrap; gap:.4em 1em; align-items:baseline; color:#625c4d; font-size:.75rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+.blog-category,.blog-card-copy a { color:#765800; }
+.blog-grid .blog-card-copy h2 { margin:14px 0 8px; font-family:"Plus Jakarta Sans",system-ui,sans-serif; font-weight:800; line-height:1.3; }
+.blog-card-copy p { margin:0 0 16px; color:#504a3c; line-height:1.6; }
+.blog-card-copy a { align-self:flex-start; display:inline-flex; align-items:center; min-height:44px; margin-top:auto; font-weight:700; }
+.blog-intro.blog-post-hero .blog-wrap { width:min(900px,calc(100% - 40px)); }
+.blog-post-hero .blog-crumb { flex-wrap:wrap; }
+.blog-post-hero .blog-crumb a { text-decoration:underline; }
+.blog-post-hero h1 { max-width:24ch; margin-bottom:0; line-height:1.08; overflow-wrap:anywhere; }
+.blog-post-content { width:min(72ch,calc(100% - 40px)); margin-inline:auto; padding-block:clamp(28px,6vw,64px); line-height:1.7; overflow-wrap:anywhere; }
+.blog-post-content .blog-media { border-radius:20px; }
+.blog-post-summary { margin:24px 0; font-size:1.125rem; color:#504a3c; }
+.blog-post-content .article-body h2,.blog-post-content .article-body h3 { margin:1.5em 0 .45em; line-height:1.25; }
+.blog-post-content .article-body p,.blog-post-content .article-body ul { margin:0 0 1em; }
+@media (min-width:701px) and (max-width:940px) { .blog-layout { grid-template-columns:minmax(0,1fr); } }
