@@ -13,45 +13,9 @@ CONTENT = ROOT / "content" / "journal"
 OUTPUT = ROOT / "blog"
 START = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"index,follow\"><link rel=\"stylesheet\" href=\"../styles.css?v=20261110-brand5\">"
 HEADER = '<div class="announcement">WELCOME TO THE OFFICIAL SKUNKLA WEBSITE</div><header class="site-header"><a class="brand" href="../index.html"><img class="brand-image" src="../assets/skunk-logo-black.svg" alt="SKUNKLA"></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="/about">About</a><a href="./index.html">Blog</a><a href="../contact.html">Contact</a></nav></header>'
-FOOTER = '''<footer class="blog-footer">
-  <div class="blog-footer-grid">
-    <div class="blog-footer-brand">
-      <a class="blog-footer-logo" href="/"><img src="/assets/skunk-logo-black.svg" alt="SKUNKLA home" width="164" height="48" loading="lazy"></a>
-      <p><strong>Cannabis education from SKUNKLA</strong></p>
-      <p>Explore cannabis guides, learn about SKUNKLA, and browse the informational catalog.</p>
-    </div>
-    <nav aria-label="Collections">
-      <h2>Collections</h2>
-      <ul>
-        <li><a href="/category-flower.html">Flower</a></li>
-        <li><a href="/category-edibles.html">Edibles</a></li>
-        <li><a href="/category-vapes.html">Vapes</a></li>
-        <li><a href="/catalog.html">View catalog</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Legal">
-      <h2>Legal</h2>
-      <ul>
-        <li><a href="/terms-and-conditions.html">Terms and Conditions</a></li>
-        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Company">
-      <h2>Company</h2>
-      <ul>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/contact.html">Contact Us</a></li>
-        <li><a href="/blog/" aria-current="location">Blog</a></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="blog-footer-bottom">
-    <small>© 2026 SKUNKLA. All rights reserved.</small>
-    <small id="blog-site-notice">Informational website · No online purchases or payments</small>
-  </div>
-</footer>'''
+FOOTER = (ROOT / "templates" / "site-footer.html").read_text(encoding="utf-8").strip().replace('href="/blog/">', 'href="/blog/" aria-current="location">')
 INDEX_FOOTER = FOOTER.replace('aria-current="location"', 'aria-current="page"')
-FOOTER_STYLES = '<link rel="stylesheet" href="/assets/blog-footer.css">'
+FOOTER_STYLES = '<link rel="stylesheet" href="/assets/site-footer.css">'
 
 def metadata(text):
     if not text.startswith("---\n"):
@@ -105,7 +69,7 @@ def main():
         title = escape(meta["title"])
         date = escape(meta.get("date", "")[:10])
         summary = escape(meta.get("summary", ""))
-        article = f'{START}<title>{title} | SKUNKLA Blog</title>{FOOTER_STYLES}</head><body>{HEADER}<main id="main"><article class="journal-article"><a href="./index.html">← Back to Blog</a><p class="kicker">{date}</p><h1>{title}</h1><p>{summary}</p><div class="article-body">{markdown(body)}</div></article></main>{FOOTER}</body></html>'
+        article = f'{START}<title>{title} | SKUNKLA Blog</title>{FOOTER_STYLES}</head><body>{HEADER}<main id="main"><article class="journal-article"><a href="/blog/">← Back to Blog</a><p class="kicker">{date}</p><h1>{title}</h1><p>{summary}</p><div class="article-body">{markdown(body)}</div></article></main>{FOOTER}</body></html>'
         (OUTPUT / (slug + ".html")).write_text(article, encoding="utf-8")
         posts.append((meta.get("date", ""), slug, title, summary, escape(meta.get("category", ""), quote=True)))
     posts.sort(reverse=True)
