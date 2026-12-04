@@ -12,7 +12,10 @@ const pagination = document.querySelector("#guide-pages");
 const categories = [...document.querySelectorAll("[data-guide-category]")];
 const clearCategory = document.querySelector("#guide-clear-category");
 const pageSize = 12;
-let category = "";
+const filters = new URLSearchParams(window.location.search);
+const requestedCategory = filters.get("category");
+let category = categories.find(button => button.dataset.guideCategory === requestedCategory)?.dataset.guideCategory || "";
+input.value = filters.get("q") || "";
 let page = 1;
 
 function showResults() {
