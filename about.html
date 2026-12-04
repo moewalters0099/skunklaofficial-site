@@ -13,7 +13,9 @@
 .movement-story .movement-wrap { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1fr); align-items:center; gap:clamp(28px, 5vw, 60px); }
 .movement-brand { overflow:hidden; border-radius:22px; background:#faf4db; }
 .movement-brand img { display:block; width:100%; height:auto; }
-.movement-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; list-style:none; margin:32px 0 0; padding:20px 0; border-block:1px solid #eee; }
+.movement-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; list-style:none; margin:32px 0 0; padding:20px 0; border-top:1px solid #eee; }
+.movement-story .movement-catalog-link { display:inline-flex; align-items:center; justify-content:center; min-height:51px; margin-top:16px; padding:0 36px; border-radius:999px; background:#131313; color:#fff; font-size:.9375rem; font-weight:600; letter-spacing:.035em; text-decoration:none; box-shadow:0 4px 12px #0001; }
+.movement-catalog-link:focus-visible { outline:2px solid #8a6900; outline-offset:4px; }
 .movement-stats strong { display:block; color:#8a6900; font-size:clamp(1.375rem, 4vw, 2rem); line-height:1.2; }
 .movement-stats span { display:block; margin-top:6px; color:#555; font-size:.75rem; line-height:1.4; }
 .movement-promise { border-top:1px solid #eee; }
@@ -57,6 +59,7 @@
           <li><strong>50</strong><span>STATES SERVED</span></li>
           <li><strong>1000+</strong><span>HAPPY CUSTOMERS</span></li>
         </ul>
+        <a class="movement-catalog-link" href="/catalog">SHOP CATALOG</a>
       </div>
     </div>
   </section>
