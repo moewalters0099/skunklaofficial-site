@@ -219,3 +219,16 @@
 .blog-help-actions a:first-child { border-color:#fff; background:#fff; color:#131313; }
 .blog-help-actions a:hover { text-decoration:underline; }
 .blog-help-actions a:focus-visible { outline:2px solid #fff0b5; outline-offset:3px; }
+
+.blog-toc { margin:clamp(18px,4vw,32px) 0; border:1px solid #e4dbc0; border-radius:18px; background:#fffaf0; }
+.blog-toc summary { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; padding:16px 20px; cursor:pointer; list-style:none; }
+.blog-toc summary::-webkit-details-marker { display:none; }
+.blog-toc summary span { color:#715712; font-size:.8125rem; font-weight:800; letter-spacing:.08em; }
+.blog-toc summary small { color:#56534b; font-size:.875rem; }
+.blog-toc summary::after { content:""; width:8px; height:8px; margin-inline-start:auto; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.blog-toc[open] summary::after { transform:rotate(225deg); }
+.blog-toc ol { margin:0; padding:0 20px 20px 44px; }
+.blog-toc li + li { margin-top:8px; }
+.blog-toc li::marker { color:#715712; font-weight:700; }
+.blog-toc a { color:inherit; text-decoration:underline; text-underline-offset:.15em; }
+.article-body [id^="guide-"] { scroll-margin-top:8rem; }

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Generate safe static journal pages from content/journal/*.md.
 
-Only basic paragraphs, headings, and lists are supported. HTML is escaped.
+Supports basic paragraphs, headings, lists, and opt-in links. HTML is escaped.
 """
 from pathlib import Path
 from html import escape
 from datetime import datetime
 import re
+import unicodedata
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "journal"
@@ -30,8 +32,28 @@ def metadata(text):
             data[key.strip()] = value.strip().strip('"').strip("'")
     return data, parts[2]
 
-def markdown(text):
+def inline(text, allow_links):
+    if not allow_links:
+        return escape(text)
+    parts = []
+    end = 0
+    for match in re.finditer(r"\[([^\]\n]+)\]\(([^\s)]+)\)", text):
+        parts.append(escape(text[end:match.start()]))
+        label, href = match.groups()
+        url = urlsplit(href) if re.fullmatch(r"[a-zA-Z0-9:/?&=._%#~+-]+", href) else None
+        if url and ((url.scheme == "https" and url.hostname) or
+                    (href.startswith("/") and not href.startswith("//"))):
+            parts.append(f'<a href="{escape(href, quote=True)}">{escape(label)}</a>')
+        else:
+            parts.append(escape(match.group()))
+        end = match.end()
+    parts.append(escape(text[end:]))
+    return "".join(parts)
+
+
+def markdown(text, allow_links=False):
     out, listing = [], False
+    headings, used_ids = [], set()
     for raw in text.splitlines():
         line = raw.strip()
         if not line:
@@ -43,21 +65,42 @@ def markdown(text):
             if not listing:
                 out.append("<ul>")
                 listing = True
-            out.append("<li>" + escape(line[2:]) + "</li>")
+            out.append("<li>" + inline(line[2:], allow_links) + "</li>")
         else:
             if listing:
                 out.append("</ul>")
                 listing = False
             level = len(line) - len(line.lstrip("#"))
             if 1 <= level <= 3 and line[level:level+1] == " ":
-                out.append(f"<h{level}>{escape(line[level+1:])}</h{level}>")
+                label = line[level+1:]
+                ascii_label = unicodedata.normalize("NFKD", label).encode("ascii", "ignore").decode()
+                stem = "guide-" + (re.sub(r"[^a-z0-9]+", "-", ascii_label.lower()).strip("-") or "section")
+                anchor, suffix = stem, 2
+                while anchor in used_ids:
+                    anchor = f"{stem}-{suffix}"
+                    suffix += 1
+                used_ids.add(anchor)
+                headings.append((anchor, label))
+                out.append(f'<h{level} id="{anchor}">{escape(label)}</h{level}>')
             else:
-                out.append("<p>" + escape(line) + "</p>")
+                out.append("<p>" + inline(line, allow_links) + "</p>")
     if listing:
         out.append("</ul>")
-    return "\n".join(out)
+    return "\n".join(out), headings
 
-GUIDE_STYLES = '<link rel="stylesheet" href="/assets/blog-guides.css?v=editorial">'
+def table_of_contents(headings):
+    count = len(headings)
+    if not count:
+        return ""
+    sections = "section" if count == 1 else "sections"
+    links = "".join(f'<li><a href="#{anchor}">{escape(label)}</a></li>'
+                    for anchor, label in headings)
+    return (f'<details class="blog-toc"><summary><span>IN THIS GUIDE</span> '
+            f'<small>{count} {sections}</small></summary>'
+            f'<nav aria-label="In this guide"><ol>{links}</ol></nav></details>')
+
+
+GUIDE_STYLES = '<link rel="stylesheet" href="/assets/blog-guides.css?v=guide-toc">'
 HELP_CARD = (ROOT / "templates" / "blog-help-card.html").read_text(encoding="utf-8").strip()
 POST_EXTRAS = (ROOT / "templates" / "blog-post-extras.html").read_text(encoding="utf-8").strip()
 LOGO = "/assets/skunk-logo-black.svg"
@@ -91,8 +134,14 @@ def main():
         image = meta.get("image", "")
         if not re.fullmatch(r"/assets/[\w./-]+\.(?:avif|gif|jpe?g|png|svg|webp)", image, flags=re.I) or ".." in image.split("/") or not (ROOT / image.lstrip("/")).is_file():
             image = LOGO
-        alt = meta.get("image_alt", "") if image != LOGO else ""
-        article = f'{START}<title>{title} | SKUNKLA Blog</title>{FOOTER_STYLES}{GUIDE_STYLES}</head><body>{HEADER}<main id="main"><article class="journal-article"><header class="blog-intro blog-post-hero"><div class="blog-wrap"><nav class="blog-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>{article_meta(category, minutes, date)}<h1>{title}</h1></div></header><div class="blog-post-content">{featured_media(image, alt)}<p class="blog-post-summary">{summary}</p><div class="article-body">{markdown(body)}</div></div>{POST_EXTRAS.replace("<!-- blog-help -->", HELP_CARD)}</article></main>{FOOTER}</body></html>'
+        alt = meta.get("image_alt", "") if image != LOGO else meta.get("fallback_alt", "")
+        article_body, headings = markdown(body, allow_links=meta.get("links") == "true")
+        seo_title = escape(meta["seo_title"]) if meta.get("seo_title") else f"{title} | SKUNKLA Blog"
+        description = escape(meta.get("meta_description", ""), quote=True)
+        seo_meta = f'<meta name="description" content="{description}">' if description else ""
+        if meta.get("canonical") == "true":
+            seo_meta += f'<link rel="canonical" href="https://skunklaofficial.com/blog/{slug}">'
+        article = f'{START}<title>{seo_title}</title>{seo_meta}{FOOTER_STYLES}{GUIDE_STYLES}</head><body>{HEADER}<main id="main"><article class="journal-article"><header class="blog-intro blog-post-hero"><div class="blog-wrap"><nav class="blog-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>{article_meta(category, minutes, date)}<h1>{title}</h1></div></header><div class="blog-post-content">{featured_media(image, alt)}{table_of_contents(headings)}<p class="blog-post-summary">{summary}</p><div class="article-body">{article_body}</div></div>{POST_EXTRAS.replace("<!-- blog-help -->", HELP_CARD)}</article></main>{FOOTER}</body></html>'
         (OUTPUT / (slug + ".html")).write_text(article, encoding="utf-8")
         posts.append((meta.get("date", ""), slug, title, summary, category, minutes, image, alt))
     posts.sort(reverse=True)
