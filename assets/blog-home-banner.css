@@ -17,3 +17,33 @@
   .store-announcement nav a { gap:clamp(4px,2vw,8px); }
   .store-announcement nav img { height:clamp(22px,7.2vw,28px); }
 }
+
+.public-icon-header { position:relative; }
+.public-mobile-menu { display:none; }
+.public-header-actions { display:flex; align-items:center; gap:6px; }
+.public-header-actions summary, .public-mobile-menu summary, .public-header-cart {
+  display:grid; place-items:center; width:44px; height:44px; color:#111; cursor:pointer; list-style:none;
+}
+.public-icon-header summary::-webkit-details-marker { display:none; }
+.public-header-cart { position:relative; }
+.public-header-cart span {
+  position:absolute; right:0; top:0; min-width:20px; height:20px; padding-inline:3px; display:grid; place-items:center;
+  border-radius:50%; background:#e52227; color:white; font:bold 11px/1 Arial,sans-serif;
+}
+.public-header-search form {
+  position:absolute; z-index:5; inset:100% 12px auto auto; width:min(330px,calc(100% - 24px)); padding:14px;
+  background:#fff; border:1px solid #ddd; box-shadow:0 6px 16px #0002;
+}
+.public-header-search form div { display:flex; gap:8px; margin-top:6px; }
+.public-header-search input { min-width:0; flex:1; font-size:16px; }
+.public-header-search button { min-height:44px; }
+@media (max-width:600px) {
+  .site-header.public-icon-header { display:grid; grid-template-columns:44px minmax(0,1fr) auto; min-height:58px; padding:5px 14px; gap:8px; }
+  .public-icon-header > nav, .public-icon-header .header-label { display:none; }
+  .public-mobile-menu { display:block; }
+  .public-mobile-menu nav {
+    position:absolute; z-index:5; inset:100% 0 auto; display:grid; padding:8px 14px;
+    background:#fff; box-shadow:0 6px 16px #0002;
+  }
+  .public-icon-header .brand-image { width:clamp(100px, 38vw, 148px); max-width:100%; }
+}

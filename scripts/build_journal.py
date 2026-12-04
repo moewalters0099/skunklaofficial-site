@@ -13,9 +13,9 @@ CONTENT = ROOT / "content" / "journal"
 OUTPUT = ROOT / "blog"
 START = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"index,follow\"><link rel=\"stylesheet\" href=\"../styles.css?v=20261110-brand5\">"
 BANNER = (ROOT / "templates" / "blog-home-banner.html").read_text(encoding="utf-8").strip()
-HEADER = BANNER + '<header class="site-header"><a class="brand" href="../index.html"><img class="brand-image" src="../assets/skunk-logo-black.svg" alt="SKUNKLA"></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="/about">About</a><a href="/blog/">Blog</a><a href="../contact.html">Contact</a></nav></header>'
+HEADER = BANNER + (ROOT / "templates" / "blog-public-header.html").read_text(encoding="utf-8").strip()
 FOOTER = (ROOT / "templates" / "blog-home-footer.html").read_text(encoding="utf-8").strip()
-FOOTER_STYLES = '<link rel="stylesheet" href="/assets/store-footer.css?v=2"><link rel="stylesheet" href="/assets/blog-home-footer.css"><link rel="stylesheet" href="/assets/blog-home-banner.css">'
+FOOTER_STYLES = '<link rel="stylesheet" href="/assets/store-footer.css?v=2"><link rel="stylesheet" href="/assets/blog-home-footer.css"><link rel="stylesheet" href="/assets/blog-home-banner.css"><script defer src="/assets/public-header-cart.js"></script>'
 
 def metadata(text):
     if not text.startswith("---\n"):
