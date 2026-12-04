@@ -1,0 +1,56 @@
+/* Keep the sign-in choices on the sign-in screen. */
+body:has(#nc-root header) #github-same-tab,
+body:has(#nc-root header) #setup,
+body:has(#nc-root header) #github-sign-in-status { display: none; }
+
+.skunkla-collections-toggle { display: none; }
+
+@media (max-width: 767px) {
+  #setup { overflow-wrap: anywhere; }
+  #nc-root, #nc-root * { min-width: 0 !important; }
+  #nc-root header, #nc-root main, #nc-root aside,
+  #nc-root [role="dialog"], #nc-root input, #nc-root textarea,
+  #nc-root img, #nc-root video { max-width: 100%; box-sizing: border-box; }
+  #nc-root header { height: auto !important; }
+  #nc-root header > div { display: flex; flex-wrap: wrap; gap: 6px; height: auto !important; padding-inline: 10px; }
+  #nc-root header nav ul { flex-wrap: wrap; padding-inline-start: 0; }
+  #nc-root header button, #nc-root header a,
+  #nc-root main button { min-height: 44px; }
+  #nc-root header a { display: inline-flex; align-items: center; }
+  #nc-root [data-skunkla-collection] { display: block !important; width: auto !important; margin: 12px !important; }
+  #nc-root [data-skunkla-collection] > main { width: 100% !important; margin: 0 !important; }
+  #nc-root [data-skunkla-collection] > aside {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 0 12px !important;
+  }
+  #nc-root [data-skunkla-collection] h1,
+  #nc-root [data-skunkla-collection] h2,
+  #nc-root [data-skunkla-collection] a {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  #nc-root [data-skunkla-collection] > main > :first-child { flex-wrap: wrap; gap: 8px; }
+  #nc-root .skunkla-collections-toggle {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #aeb6c2;
+    border-radius: 5px;
+    background: #fff;
+    color: #252832;
+    text-align: left;
+    font-weight: 650;
+  }
+  #nc-root aside[data-collapsed] > :not(.skunkla-collections-toggle) { display: none !important; }
+  #nc-root aside:has(.skunkla-collections-toggle) > h2 { display: none; }
+  .SplitPane.vertical { display: flex !important; flex-direction: column !important; overflow: auto !important; }
+  .SplitPane.vertical > .Pane { width: 100% !important; flex: 1 0 auto !important; }
+  .SplitPane.vertical > .Resizer { display: none !important; }
+  [role="dialog"], #nc-root [aria-modal="true"] {
+    max-width: calc(100vw - 24px) !important;
+    max-height: 90dvh;
+    overflow: auto;
+  }
+}
