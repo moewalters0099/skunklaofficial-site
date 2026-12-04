@@ -17,10 +17,10 @@ const selected = categories.find(link => link.dataset.guideCategory === requeste
 const category = selected?.dataset.guideCategory || "";
 const categoryCopy = {
   Edibles: ["Cannabis Edible Guides","Dosing, flavors and what to expect.","Guides to cannabis edibles from the SKUNKLA team: how edibles differ from smoking, how to read the dose on the pack, and a closer look at our own Buddha Bites."],
-  Flower: ["Cannabis Flower Guides", "Take a closer look at cannabis flower.", "Explore bud structure, color, texture, and trichomes. Learn which features you can see up close and which questions need lab results."],
-  Concentrates: ["Cannabis Concentrate Guides", "Get familiar with extract terminology.", "Explore guides to concentrate labels and the language used to describe different extracts and textures."],
-  Vapes: ["Cannabis Vape Guides", "Understand the terminology on vape packaging.", "Explore guides to cartridges, device formats, and the information manufacturers provide about hardware and ingredients."],
-  "Buying Guides": ["Cannabis Buying Guides", "Know what information to look for.", "Explore guides to reading labels, checking batch information, and understanding the terms used in cannabis product descriptions."],
+  Flower: ["Cannabis Flower Guides","How to judge, choose and store premium flower.","Practical guides to cannabis flower from the SKUNKLA team: how to read trichomes, bud structure and aroma, what separates exotics, top shelf and small buds, why curing matters, and how to keep your flower fresh once it arrives."],
+  Concentrates: ["Cannabis Concentrate Guides","Rosin, extracts and how to choose them.","Guides to cannabis concentrates from the SKUNKLA team: the main types of extracts, how solventless rosin is made, why it costs more, and what to look for before you buy."],
+  Vapes: ["Cannabis Vape Guides","Cartridges, disposables and hardware, explained.","Guides to cannabis vapes from the SKUNKLA team: cartridges and all-in-one disposables, what separates authentic and replica hardware, and how to keep your vape working."],
+  "Buying Guides": ["Cannabis Buying Guides","Order cannabis online with confidence.","How to buy cannabis online with confidence: choosing a dispensary you can trust, paying, shipping, reviews and what sets a premium brand apart."],
 };
 if (selected) {
   const [title, subtitle, description] = categoryCopy[category];
