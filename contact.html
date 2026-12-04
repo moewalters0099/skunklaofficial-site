@@ -7,9 +7,10 @@
 .contact-tag { display:inline-block; margin:0 0 20px; padding:9px 20px; border-radius:999px; background:#fff0b5; color:#594300; font-size:.8125rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
 .contact-intro h1 { max-width:20ch; margin:0; font-size:clamp(2rem, 5vw, 3.625rem); font-weight:750; line-height:1.02; letter-spacing:-.035em; }
 .contact-lead { max-width:54ch; margin:22px 0 12px; font-size:clamp(1rem, 2vw, 1.125rem); line-height:1.65; color:#555; }
-.contact-jump { display:inline-flex; gap:8px; align-items:center; min-height:44px; color:#333; font-weight:700; }
 .contact-channels { padding-block:clamp(36px, 6vw, 72px); }
-.contact-channels h2 { margin:0 0 24px; font-size:clamp(1.625rem, 4vw, 2.5rem); line-height:1.15; letter-spacing:-.025em; }
+.contact-channels-header { max-width:64ch; margin:0 auto clamp(24px, 5vw, 44px); text-align:center; }
+.contact-channels-header p:last-child { margin:12px 0 0; color:#555; font-size:clamp(1rem, 2vw, 1.125rem); line-height:1.65; }
+.contact-channels h2 { margin:0; font-size:clamp(1.625rem, 4vw, 2.5rem); line-height:1.15; letter-spacing:-.025em; }
 .contact-channel-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; list-style:none; margin:0; padding:0; }
 .contact-channel { display:flex; flex-direction:column; align-items:flex-start; height:100%; padding:clamp(20px, 3vw, 28px); border:1px solid #e8e8e8; border-radius:16px; background:#fff; text-decoration:none; color:#22211d; }
 .contact-channel-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:12px; background:#fff0b5; }
@@ -18,7 +19,7 @@
 .contact-channel p { margin:0; color:#555; font-size:1rem; line-height:1.6; }
 .contact-channel-handle { margin:0 0 10px; padding:2px 5px; border-radius:4px; background:#fff0b5; color:#594300; font-size:.75rem; font-weight:700; letter-spacing:.06em; overflow-wrap:anywhere; }
 .contact-channel:hover { border-color:#a9a9a9; }
-.contact-channel:focus-visible,.contact-jump:focus-visible { outline:2px solid #333; outline-offset:4px; }
+.contact-channel:focus-visible { outline:2px solid #333; outline-offset:4px; }
 @media (max-width:700px) { .contact-channel-grid { grid-template-columns:minmax(0,1fr); } }
 </style><link rel="stylesheet" href="/assets/store-footer.css?v=2"><link rel="stylesheet" href="/assets/blog-home-footer.css"><link rel="stylesheet" href="/assets/blog-home-banner.css"><script defer src="/assets/public-header-cart.js"></script></head>
 <body class="public-yellow-accent"><a class="skip-link" href="#main">Skip to content</a><div class="store-announcement">
@@ -33,11 +34,14 @@
       <p class="contact-tag">Get in touch</p>
       <h1 id="contact-title">We’re Here — Reach Out Anytime.</h1>
       <p class="contact-lead">Have a question about SKUNKLA, the catalog, or our guides? Reach us through Signal, Telegram, or Potato Chat.</p>
-      <a class="contact-jump" href="#contact-channels">View contact channels <span aria-hidden="true">↓</span></a>
     </div>
   </section>
   <section id="contact-channels" class="contact-channels contact-wrap" aria-labelledby="channel-heading">
-    <h2 id="channel-heading">Where to reach us</h2>
+    <div class="contact-channels-header">
+      <p class="contact-tag">Stay connected</p>
+      <h2 id="channel-heading">Find Us Where You Are.</h2>
+      <p>Direct ordering, exclusive drops, and community happen on these channels.</p>
+    </div>
     <ul class="contact-channel-grid">
         <li><a class="contact-channel" href="https://signal.me/#eu/ZXssf8hdmY_se6GmG8fUAq1ijnFFTQjdj27omShUOawszA2wAPZCzJQ4hX6WFp4X">
           <span class="contact-channel-icon"><img src="https://skunkla.com/wp-content/uploads/2026/06/SIGNAL-ICON.png" width="28" height="28" alt=""></span>
