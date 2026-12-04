@@ -203,3 +203,9 @@
 .blog-post-extras .blog-search label,.blog-post-extras .blog-categories h2 { font-size:1.125rem; }
 .blog-post-extras .blog-search input { min-width:0; background:#f7f5ee; }
 .blog-post-extras .blog-categories a { display:flex; padding-block:6px; }
+
+.blog-author-card { padding:clamp(24px,5vw,36px); }
+.blog-author-card img { margin-bottom:22px; }
+.blog-author-card .blog-author-label,.blog-author-card a { font-family:"Plus Jakarta Sans",system-ui,sans-serif; font-size:.75rem; font-weight:800; letter-spacing:.085em; }
+.blog-author-card h2 { margin:8px 0 10px; font-size:clamp(1.625rem,5vw,2rem); font-weight:800; letter-spacing:-.035em; }
+.blog-author-card p:not(.blog-author-label) { margin:0 0 10px; color:#555; font-size:.9375rem; line-height:1.65; }
