@@ -13,6 +13,9 @@
 .movement-story .movement-wrap { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1fr); align-items:center; gap:clamp(28px, 5vw, 60px); }
 .movement-brand { overflow:hidden; border-radius:22px; background:#faf4db; }
 .movement-brand img { display:block; width:100%; height:auto; }
+.movement-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; list-style:none; margin:32px 0 0; padding:20px 0; border-block:1px solid #eee; }
+.movement-stats strong { display:block; color:#8a6900; font-size:clamp(1.375rem, 4vw, 2rem); line-height:1.2; }
+.movement-stats span { display:block; margin-top:6px; color:#555; font-size:.75rem; line-height:1.4; }
 .movement-promise { border-top:1px solid #eee; }
 .movement-pillars { background:#171715; color:#fff; }
 .movement-pillars header { margin:0 auto 30px; text-align:center; }
@@ -46,8 +49,14 @@
       <div class="movement-brand"><img src="https://skunkla.com/wp-content/uploads/2026/06/MAIN-BANNER.png" alt="SKUNKLA homepage banner" width="1340" height="600"></div>
       <div>
         <p class="movement-label">Our story</p>
-        <h2 id="movement-story-title">The Brand Behind the Name.</h2>
-        <p class="movement-copy">The SKUNKLA website brings our brand stories, visual identity, and official announcements together. Visitors can explore the catalog or head to the blog to learn more about cannabis and what’s new with SKUNKLA.</p>
+        <h2 id="movement-story-title">Born in LA —<br>Built for the Culture.</h2>
+        <p class="movement-copy">We started in Los Angeles in 2018 with one mission: bring top-shelf cannabis to people who deserve the best, no matter where they live. What began as a small, tightly curated operation grew into one of the most trusted names for buying weed online — built on relationships, quality, and word of mouth.</p>
+        <p class="movement-copy">Every strain in our catalog is sourced directly from licensed California cultivators, hand-inspected before it leaves our hands, and backed by third-party lab results. From our flagship in-house genetics like Zriracha and Dynasty OG to our signature concentrate line JadeRocks — every product reflects the same standard.</p>
+        <ul class="movement-stats">
+          <li><strong>7+</strong><span>YEARS RUNNING</span></li>
+          <li><strong>50</strong><span>STATES SERVED</span></li>
+          <li><strong>1000+</strong><span>HAPPY CUSTOMERS</span></li>
+        </ul>
       </div>
     </div>
   </section>
