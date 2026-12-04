@@ -147,3 +147,47 @@ body:has(#nc-root header) #github-sign-in-status { display: none; }
   .ReactModalPortal [role="dialog"]:has(input[type="file"]) button,
   .ReactModalPortal [role="dialog"]:has(input[type="file"]) label { min-height: 44px; }
 }
+
+/* Decap's entry toolbar is the row with a collection back link and two control groups. */
+@media (max-width: 767px) {
+  #nc-root :has(> div > a[href*="#/collections/"]:first-child + div + div:last-child) {
+    position: relative;
+    inset: auto;
+    height: auto;
+    overflow: visible;
+    padding-top: 0;
+  }
+  #nc-root div:has(> a[href*="#/collections/"]:first-child + div + div:last-child) {
+    position: relative;
+    inset: auto;
+    box-sizing: border-box;
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  #nc-root div:has(> a[href*="#/collections/"]:first-child + div + div:last-child) > * {
+    box-sizing: border-box;
+    border: 0;
+    min-height: 44px;
+    padding: 4px 0;
+  }
+  #nc-root div:has(> a[href*="#/collections/"]:first-child + div + div:last-child) > div,
+  #nc-root div:has(> a[href*="#/collections/"]:first-child + div + div:last-child) > div > div {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  #nc-root div:has(> a[href*="#/collections/"]:first-child + div + div:last-child) button {
+    max-width: 100%;
+    min-height: 44px;
+    white-space: normal;
+    text-overflow: clip;
+  }
+  #nc-root div:has(> a[href*="#/collections/"]:first-child + div + div:last-child) + div {
+    height: 75vh;
+    height: 75dvh;
+  }
+}
