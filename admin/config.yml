@@ -15,8 +15,8 @@ media_folder: assets/uploads
 public_folder: /assets/uploads
 collections:
   - name: journal
-    label: Blog
-    label_singular: Article
+    label: Blog posts
+    label_singular: Blog Post
     folder: content/journal
     create: true
     slug: "{{slug}}"

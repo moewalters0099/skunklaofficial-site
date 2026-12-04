@@ -71,10 +71,10 @@ def main():
         (OUTPUT / (slug + ".html")).write_text(article, encoding="utf-8")
         posts.append((meta.get("date", ""), slug, title, summary))
     posts.sort(reverse=True)
-    cards = "".join(f'<article class="feature"><span class="kicker">{escape(date[:10])}</span><h3>{title}</h3><p>{summary}</p><a href="./{slug}.html">Read article →</a></article>' for date, slug, title, summary in posts)
+    cards = "".join(f'<article class="feature"><img src="/assets/skunk-logo-black.svg" alt="" width="300" height="105" loading="lazy"><span class="kicker">{escape(date[:10])}</span><h2>{title}</h2><p>{summary}</p><a href="./{slug}.html">Read article →</a></article>' for date, slug, title, summary in posts)
     if not cards:
         cards = '<p>Articles will appear here once published.</p>'
-    index = f'{START}<title>Cannabis Blog &amp; Guides | SKUNKLA Official</title></head><body>{HEADER}<main id="main"><section class="statement subpage-hero"><h1 class="page-heading">Cannabis Blog &amp; Guides</h1><p>Educational articles on cannabis terminology, reading labels, and evaluating sources, alongside existing digital literacy and accessibility guides.</p></section><section class="features"><div class="feature-grid">{cards}</div></section></main>{FOOTER}</body></html>'
+    index = f'{START}<title>Cannabis Blog &amp; Guides | SKUNKLA Official</title><link rel="stylesheet" href="/assets/blog-guides.css"><script defer src="/assets/blog-guides.js"></script></head><body>{HEADER}<main id="main"><section class="blog-intro"><div class="blog-wrap"><nav class="blog-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Blog</span></nav><h1>Cannabis Blog &amp; Guides</h1><p>Explore SKUNKLA’s guide collection. Topics include cannabis terminology, reading labels and evaluating sources, alongside existing digital literacy and accessibility guides.</p></div></section><section class="blog-layout blog-wrap" aria-label="Blog posts"><div><div class="blog-grid">{cards}</div><p id="guide-empty" class="blog-no-results" aria-live="polite" hidden>No posts match your search.</p></div><aside class="blog-search" aria-label="Guide search"><label for="guide-query">Search Guides</label><input id="guide-query" type="search" placeholder="Search articles…"><p id="guide-status" role="status"></p></aside></section></main>{FOOTER}</body></html>'
     (OUTPUT / "index.html").write_text(index, encoding="utf-8")
     print(f"Generated {len(posts)} journal articles")
 
