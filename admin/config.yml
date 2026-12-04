@@ -15,7 +15,7 @@ media_folder: assets/uploads
 public_folder: /assets/uploads
 collections:
   - name: journal
-    label: Journal articles
+    label: Blog
     label_singular: Article
     folder: content/journal
     create: true

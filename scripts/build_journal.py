@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "journal"
 OUTPUT = ROOT / "blog"
 START = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"index,follow\"><link rel=\"stylesheet\" href=\"../styles.css?v=20261110-brand5\">"
-HEADER = '<div class="announcement">WELCOME TO THE OFFICIAL SKUNKLA WEBSITE</div><header class="site-header"><a class="brand" href="../index.html"><img class="brand-image" src="../assets/skunk-logo-black.svg" alt="SKUNKLA"></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="/about">About</a><a href="./index.html">Journal</a><a href="../contact.html">Contact</a></nav></header>'
-FOOTER = '<footer><div class="footer-bottom"><small>© 2026 SKUNKLA. All rights reserved.</small><small>Informational website · No online purchases or payments</small></div></footer>'
+HEADER = '<div class="announcement">WELCOME TO THE OFFICIAL SKUNKLA WEBSITE</div><header class="site-header"><a class="brand" href="../index.html"><img class="brand-image" src="../assets/skunk-logo-black.svg" alt="SKUNKLA"></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="/about">About</a><a href="./index.html">Blog</a><a href="../contact.html">Contact</a></nav></header>'
+FOOTER = '<footer><div class="footer-bottom"><a href="/blog/">Blog</a><small>© 2026 SKUNKLA. All rights reserved.</small><small>Informational website · No online purchases or payments</small></div></footer>'
 
 def metadata(text):
     if not text.startswith("---\n"):
@@ -67,14 +67,14 @@ def main():
         title = escape(meta["title"])
         date = escape(meta.get("date", "")[:10])
         summary = escape(meta.get("summary", ""))
-        article = f'{START}<title>{title} | SKUNKLA Journal</title></head><body>{HEADER}<main id="main"><article class="journal-article"><a href="./index.html">← Back to journal</a><p class="kicker">{date}</p><h1>{title}</h1><p>{summary}</p><div class="article-body">{markdown(body)}</div></article></main>{FOOTER}</body></html>'
+        article = f'{START}<title>{title} | SKUNKLA Blog</title></head><body>{HEADER}<main id="main"><article class="journal-article"><a href="./index.html">← Back to Blog</a><p class="kicker">{date}</p><h1>{title}</h1><p>{summary}</p><div class="article-body">{markdown(body)}</div></article></main>{FOOTER}</body></html>'
         (OUTPUT / (slug + ".html")).write_text(article, encoding="utf-8")
         posts.append((meta.get("date", ""), slug, title, summary))
     posts.sort(reverse=True)
     cards = "".join(f'<article class="feature"><span class="kicker">{escape(date[:10])}</span><h3>{title}</h3><p>{summary}</p><a href="./{slug}.html">Read article →</a></article>' for date, slug, title, summary in posts)
     if not cards:
         cards = '<p>Articles will appear here once published.</p>'
-    index = f'{START}<title>Journal | SKUNKLA Official</title></head><body>{HEADER}<main id="main"><section class="statement subpage-hero"><span class="kicker">THE JOURNAL</span><h1 class="page-heading">THE<br><i>JOURNAL.</i></h1><p>Brand stories and announcements.</p></section><section class="features"><div class="feature-grid">{cards}</div></section></main>{FOOTER}</body></html>'
+    index = f'{START}<title>Cannabis Blog &amp; Guides | SKUNKLA Official</title></head><body>{HEADER}<main id="main"><section class="statement subpage-hero"><h1 class="page-heading">Cannabis Blog &amp; Guides</h1><p>Educational articles on cannabis terminology, reading labels, and evaluating sources, alongside existing digital literacy and accessibility guides.</p></section><section class="features"><div class="feature-grid">{cards}</div></section></main>{FOOTER}</body></html>'
     (OUTPUT / "index.html").write_text(index, encoding="utf-8")
     print(f"Generated {len(posts)} journal articles")
 
