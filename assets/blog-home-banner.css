@@ -20,7 +20,7 @@
 
 .public-icon-header { position:relative; }
 .public-mobile-menu { display:none; }
-.public-header-actions { display:flex; align-items:center; gap:6px; }
+.public-header-actions { display:none; align-items:center; gap:6px; }
 .public-header-actions summary, .public-mobile-menu summary, .public-header-cart {
   display:grid; place-items:center; width:44px; height:44px; color:#111; cursor:pointer; list-style:none;
 }
@@ -41,9 +41,22 @@
   .site-header.public-icon-header { display:grid; grid-template-columns:44px minmax(0,1fr) auto; min-height:58px; padding:5px 14px; gap:8px; }
   .public-icon-header > nav, .public-icon-header .header-label { display:none; }
   .public-mobile-menu { display:block; }
+  .public-header-actions { display:flex; }
   .public-mobile-menu nav {
     position:absolute; z-index:5; inset:100% 0 auto; display:grid; padding:8px 14px;
     background:#fff; box-shadow:0 6px 16px #0002;
   }
   .public-icon-header .brand-image { width:clamp(100px, 38vw, 148px); max-width:100%; }
 }
+
+.public-yellow-accent {
+  --page-accent: #f7e092;
+  --page-accent-ink: #594300;
+}
+.public-yellow-accent .page-heading i { color: var(--page-accent); }
+.public-yellow-accent :is(.eyebrow, .kicker, .contact-card .status),
+.public-yellow-accent .site-header nav a:is(:hover, [aria-current]) { color: var(--page-accent-ink); }
+.public-yellow-accent .site-header nav a[aria-current]::after,
+.public-yellow-accent .contact-card .status::before { background: var(--page-accent); }
+.public-yellow-accent .contact-card a { border-bottom-color: var(--page-accent); }
+.public-yellow-accent :is(.button, .contact-card a):focus-visible { outline-color: var(--page-accent-ink); }
