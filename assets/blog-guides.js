@@ -16,7 +16,7 @@ const requestedCategory = filters.get("category");
 const selected = categories.find(link => link.dataset.guideCategory === requestedCategory);
 const category = selected?.dataset.guideCategory || "";
 const categoryCopy = {
-  Edibles: ["Cannabis Edible Guides","Dosing, flavors and what to expect.","Guides to cannabis edibles from the BuddhaBrosLA team: how edibles differ from smoking, how to read the dose on the pack, and a closer look at our own Buddha Bites."],
+  Edibles: ["Cannabis Edible Guides","Dosing, flavors and what to expect.","Guides to cannabis edibles from the SKUNKLA team: how edibles differ from smoking, how to read the dose on the pack, and a closer look at our own Buddha Bites."],
   Flower: ["Cannabis Flower Guides", "Take a closer look at cannabis flower.", "Explore bud structure, color, texture, and trichomes. Learn which features you can see up close and which questions need lab results."],
   Concentrates: ["Cannabis Concentrate Guides", "Get familiar with extract terminology.", "Explore guides to concentrate labels and the language used to describe different extracts and textures."],
   Vapes: ["Cannabis Vape Guides", "Understand the terminology on vape packaging.", "Explore guides to cartridges, device formats, and the information manufacturers provide about hardware and ingredients."],
