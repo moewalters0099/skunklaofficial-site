@@ -30,6 +30,16 @@
 .movement-card p { margin:0 0 14px; color:#c7c5be; line-height:1.65; }
 .movement-card a { color:var(--movement-gold); text-decoration:underline; }
 @media (max-width:700px) { .movement-story .movement-wrap,.movement-grid { grid-template-columns:1fr; } }
+.faq-list { padding-block:clamp(34px, 7vw, 76px); }
+.faq-list .movement-wrap { max-width:900px; }
+.faq-list details + details { border-top:1px solid #e8e8e8; }
+.faq-list summary { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:16px; padding-block:22px; cursor:pointer; list-style:none; color:#171715; font-size:clamp(1.0625rem, 3vw, 1.25rem); font-weight:650; line-height:1.4; }
+.faq-list summary::-webkit-details-marker { display:none; }
+.faq-list summary::after { content:""; width:16px; height:16px; background:linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat; }
+.faq-list details[open] summary::after { background-size:100% 2px,0 0; }
+.faq-list summary:hover,.faq-list details[open] summary { color:#795c00; }
+.faq-list summary:focus-visible { outline:2px solid #795c00; outline-offset:3px; }
+.faq-list p { max-width:68ch; margin:0 0 24px; color:#555; line-height:1.65; }
 </style>
 </head>
 <body class="public-yellow-accent"><a class="skip-link" href="#main">Skip to content</a>
@@ -47,11 +57,20 @@
       <p class="movement-copy">Quick answers about payment, delivery, tracking, Secret Collection orders, and support policies.</p>
     </div>
   </section>
-  <section class="movement-story"><div class="movement-wrap" style="display:block">
-    <details class="movement-copy"><summary>Where can I browse the catalog?</summary><p>Visit the <a href="/catalog">SKUNKLA catalog</a> to browse the collections.</p></details>
-    <details class="movement-copy"><summary>Where can I read SKUNKLA’s guides?</summary><p>Find cannabis education and guides on the <a href="/blog/">SKUNKLA Blog</a>.</p></details>
-    <details class="movement-copy"><summary>How do I contact SKUNKLA?</summary><p>Visit the <a href="/contact">Contact page</a> for SKUNKLA’s Signal, Telegram, and Potato Chat channels.</p></details>
-  </div></section>
+  <section class="faq-list" aria-label="Frequently asked questions">
+    <div class="movement-wrap">
+      <details><summary>Which payment methods does SKUNKLA accept?</summary><p>SKUNKLA lists cryptocurrency as its only payment method.</p></details>
+      <details><summary>When can I expect delivery?</summary><p>SKUNKLA lists a delivery estimate of 2–5 business days. Use your tracking information for updates on your shipment.</p></details>
+      <details><summary>Where can I ask about how my data is handled?</summary><p>Use the official channels on the <a href="/contact">Contact page</a> for questions about your information. Keep passwords and wallet recovery phrases private.</p></details>
+      <details><summary>Where can I check collection availability?</summary><p>Check the <a href="/catalog">SKUNKLA catalog</a> for listed collections. For questions about a specific collection, use the <a href="/contact">Contact page</a>.</p></details>
+      <details><summary>When will my order ship?</summary><p>For an order-specific dispatch update, reach SKUNKLA through the <a href="/contact">Contact page</a>.</p></details>
+      <details><summary>Is shipment tracking available?</summary><p>SKUNKLA lists tracking for each shipment. Use the carrier’s tracking page to check the latest status.</p></details>
+      <details><summary>What if my package hasn’t arrived?</summary><p>Check the carrier’s tracking page, then use the <a href="/contact">Contact page</a> if you still need help. Include your order reference and the latest tracking status.</p></details>
+      <details><summary>What does “label created” mean?</summary><p>A shipping label has been generated. The carrier may still be waiting for the parcel or may not have posted its first scan.</p></details>
+      <details><summary>How can I ask about a refund or replacement?</summary><p>Use the <a href="/contact">Contact page</a> and explain what happened. Include your order reference so the team can identify the order.</p></details>
+      <details><summary>What if an item differs from what I expected?</summary><p>Contact SKUNKLA through the <a href="/contact">Contact page</a> with your order reference and the name of the item you received.</p></details>
+    </div>
+  </section>
 </main>
 <footer class="store-footer">
   <section class="store-benefits" aria-label="Shopping information"><div class="store-benefits-inner">
