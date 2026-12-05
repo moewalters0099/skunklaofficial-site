@@ -177,8 +177,7 @@ function showCatalog(products, grid) {
   let matches = grid.hasAttribute("data-featured") ? listings.slice(0, 6) : listings;
   const count = document.querySelector(".catalog-count");
   const phone = grid.hasAttribute("data-mobile-shop") && matchMedia("(max-width: 600px)");
-  const showCartAction = phone && categoryPage;
-  if (showCartAction) {
+  if (phone) {
     document.addEventListener("click", (event) => {
       for (const card of grid.querySelectorAll(".is-cart-open")) {
         if (!card.contains(event.target)) card.classList.remove("is-cart-open");
@@ -345,10 +344,9 @@ function showCatalog(products, grid) {
     const actions = window.storeProductActions?.controls(product);
     if (actions) card.append(actions);
     card.append(renderCartAction(product, link.href));
-    if (showCartAction && phone.matches) {
-      const photo = link.querySelector("img");
-      photo?.addEventListener("click", (event) => {
-        if (event.defaultPrevented || event.metaKey || event.ctrlKey ||
+    if (phone) {
+      link.addEventListener("click", (event) => {
+        if (!phone.matches || event.detail === 0 || event.defaultPrevented || event.metaKey || event.ctrlKey ||
             event.shiftKey || event.altKey || card.classList.contains("is-cart-open")) return;
         event.preventDefault();
         card.classList.add("is-cart-open");
