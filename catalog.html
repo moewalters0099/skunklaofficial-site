@@ -36,7 +36,34 @@
 @media (max-width: 600px) {
   .catalog-header-categories { display: none; }
 }
-.catalog-sidebar .slot{display:none}</style><link rel="stylesheet" href="./educational-directory.css"><link rel="stylesheet" href="/assets/public-catalog.css?v=56b093835a9c"><script defer src="/assets/product-actions.js?v=mobile-2"></script><script defer src="/assets/public-catalog.js?v=shop-phone-2"></script><link rel="stylesheet" href="/assets/product-actions.css?v=1"><link rel="stylesheet" href="/assets/store-footer.css?v=2"><link rel="stylesheet" href="/assets/store-typography.css?v=mobile-1"><link rel="stylesheet" href="/assets/catalog-phone.css?v=2"></head><body><a class="skip-link" href="#catalog">Skip to catalog</a><header class="site-header"><a class="brand" href="./index.html" aria-label="SKUNKLA home"><img class="brand-image" src="./assets/skunk-logo-black.svg" alt="SKUNKLA" width="190" height="56"></a></header>
+.catalog-sidebar .slot{display:none}</style><link rel="stylesheet" href="./educational-directory.css"><link rel="stylesheet" href="/assets/public-catalog.css?v=56b093835a9c"><script defer src="/assets/product-actions.js?v=mobile-2"></script><script defer src="/assets/public-catalog.js?v=shop-phone-2"></script><link rel="stylesheet" href="/assets/product-actions.css?v=1"><link rel="stylesheet" href="/assets/store-footer.css?v=2"><link rel="stylesheet" href="/assets/store-typography.css?v=mobile-1"><link rel="stylesheet" href="/assets/catalog-phone.css?v=2"><style>
+.shop-price-filter{margin-top:22px;font-size:14px;line-height:1.45}
+.shop-price-filter summary,.catalog-main .catalog-directory-label{font-size:16px;font-weight:600;letter-spacing:normal;text-transform:none;color:#303238}
+.shop-price-filter summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer}
+.shop-price-filter summary::-webkit-details-marker{display:none}
+.shop-price-filter summary::after{content:"+"}
+.shop-price-filter[open] summary::after{content:"−"}
+.shop-price-filter ul{list-style:none;margin:8px 0 0;padding:0}
+.shop-price-filter a{display:block;padding:4px 0;color:#236e96;font-weight:400;text-decoration:none}
+.shop-price-filter a:hover,.shop-price-filter a:focus-visible,.shop-price-filter a[aria-current]{text-decoration:underline}
+.shop-price-filter a[aria-current]{color:#303238}
+.catalog-main .catalog-sidebar .category-link{padding:5px 0;border:0;line-height:1.45}
+.catalog-main .catalog-grid .product-card-actions button{display:grid;place-items:center;box-sizing:border-box;padding:0;margin:0;width:40px;height:40px;border:1px solid #ececec;border-radius:50%;background:#fff;color:#343740}
+.catalog-main .catalog-grid .product-card-actions svg{display:block;width:17px;height:17px}
+.catalog-main .catalog-grid .product-card-actions button[aria-pressed="true"]{background:#303238;color:#fff}
+@media (min-width:601px) and (hover:hover) and (pointer:fine){
+  .catalog-main .catalog-grid .product-card{position:relative;gap:6px;padding:12px;border:1px solid transparent;border-radius:4px;background:#fff}
+  .catalog-main .catalog-grid .product-card:hover,.catalog-main .catalog-grid .product-card:focus-within{border-color:#d5d5d5}
+  .catalog-main .catalog-grid .product-card img{border-radius:0}
+  .catalog-main .catalog-grid .product-card-actions{top:20px;right:20px;gap:8px;visibility:hidden;opacity:0}
+  .catalog-main .catalog-grid .category-cart-action{visibility:hidden;opacity:0;margin-top:auto;padding-top:14px;box-sizing:border-box;width:100%}
+  .catalog-main .catalog-grid .product-card:is(:hover,:focus-within) :is(.product-card-actions,.category-cart-action){visibility:visible;opacity:1;pointer-events:auto}
+  .catalog-main .catalog-grid .category-cart-action :is(button,a){background:#f4f4f4;color:#343740;min-height:44px;font-size:12px}
+  .catalog-main .catalog-grid .flower-product-category{display:block;margin:14px 0 4px;font-size:11px;line-height:1.3;font-weight:400;letter-spacing:.02em}
+  .catalog-main .catalog-grid .product-card h2{font-size:14px;line-height:1.35;font-weight:700;letter-spacing:normal}
+  .catalog-main .catalog-grid .catalog-card-price{font-size:14px;line-height:1.4}
+}
+</style></head><body><a class="skip-link" href="#catalog">Skip to catalog</a><header class="site-header"><a class="brand" href="./index.html" aria-label="SKUNKLA home"><img class="brand-image" src="./assets/skunk-logo-black.svg" alt="SKUNKLA" width="190" height="56"></a></header>
 <nav class="catalog-header-categories" aria-label="Category pages"><a href="./category-edibles.html">Edibles</a><a href="./category-flower.html">Flower</a><a href="./category-moonrocks.html">MoonRocks</a><a href="./category-mushies.html">Mushies</a><a href="./category-prerolls.html">Prerolls</a><a href="./category-snowballs.html">Snowballs</a><a href="./category-vapes.html">Vapes</a><a href="./category-wax.html">Wax</a></nav>
 <header class="shop-phone-only shop-phone-header">
 <button type="button" data-shop-open="shop-filters" aria-label="Open categories">☰</button>
@@ -64,7 +91,7 @@
 <button type="button" data-shop-columns="2" aria-label="2 columns" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg><span aria-hidden="true">2 columns</span></button>
 </div>
 </div>
-<div class="catalog-breadcrumb"><a href="./index.html">Home</a> / <span aria-current="page">Products</span></div><div class="catalog-top catalog-shop-title"><h1>Shop</h1></div><div class="catalog-shell"><aside class="catalog-sidebar" aria-label="Categories"><h2>Filters</h2><div class="catalog-directory-label">CATEGORIES</div><a class="category-link" href="./category-edibles.html">Edibles</a><a class="category-link" href="./category-flower.html">Flower</a><a class="category-link" href="./category-moonrocks.html">MoonRocks</a><a class="category-link" href="./category-mushies.html">Mushies</a><a class="category-link" href="./category-prerolls.html">Prerolls</a><a class="category-link" href="./category-snowballs.html">Snowballs</a><a class="category-link" href="./category-vapes.html">Vapes</a><a class="category-link" href="./category-wax.html">Wax</a></aside><section aria-label="Products"><div class="catalog-toolbar"><span class="catalog-count">Loading items…</span></div><p id="catalog-message" role="status">Loading products…</p><div class="catalog-grid" data-category="" data-mobile-shop></div><div class="shop-phone-only shop-phone-pagination"><button type="button" data-shop-more hidden>Load More</button></div></section></div></main><nav class="shop-phone-only shop-phone-bottom" aria-label="Quick links">
+<div class="catalog-breadcrumb"><a href="./index.html">Home</a> / <span aria-current="page">Products</span></div><div class="catalog-top catalog-shop-title"><h1>Shop</h1></div><div class="catalog-shell"><aside class="catalog-sidebar" data-catalog-filters aria-label="Product filters"><h2>Filters</h2><div class="catalog-directory-label">Categories</div><a class="category-link" href="./category-edibles.html">Edibles</a><a class="category-link" href="./category-flower.html">Flower</a><a class="category-link" href="./category-moonrocks.html">MoonRocks</a><a class="category-link" href="./category-mushies.html">Mushies</a><a class="category-link" href="./category-prerolls.html">Prerolls</a><a class="category-link" href="./category-snowballs.html">Snowballs</a><a class="category-link" href="./category-vapes.html">Vapes</a><a class="category-link" href="./category-wax.html">Wax</a><details class="shop-price-filter" open><summary>Price</summary><ul><li><a href="/catalog" data-filter="price" data-value="">All</a></li><li><a href="?price=0" data-filter="price" data-value="0" data-upper="400">$0.00 – $400.00</a></li><li><a href="?price=400" data-filter="price" data-value="400" data-upper="800">$400.00 – $800.00</a></li><li><a href="?price=800" data-filter="price" data-value="800" data-upper="1200">$800.00 – $1,200.00</a></li><li><a href="?price=1200" data-filter="price" data-value="1200" data-upper="1600">$1,200.00 – $1,600.00</a></li><li><a href="?price=1600" data-filter="price" data-value="1600" data-upper="2000" data-inclusive>$1,600.00 – $2,000.00</a></li></ul></details></aside><section aria-label="Products"><div class="catalog-toolbar"><span class="catalog-count">Loading items…</span></div><p id="catalog-message" role="status">Loading products…</p><div class="catalog-grid" data-category="" data-mobile-shop></div><div class="shop-phone-only shop-phone-pagination"><button type="button" data-shop-more hidden>Load More</button></div></section></div></main><nav class="shop-phone-only shop-phone-bottom" aria-label="Quick links">
 <a href="/" aria-label="Home"><svg class="" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 11 10-8 10 8M5 9v11h5v-6h4v6h5V9"/></svg></a>
 <button type="button" data-shop-open="shop-filters" aria-label="Categories"><svg class="" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg></button>
 <button type="button" data-mobile-wishlist aria-label="Wishlist"><svg class="" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg><span class="store-mobile-count" data-mobile-wishlist-count aria-hidden="true">0</span></button>
@@ -86,6 +113,7 @@
 <li><a data-shop-category="wax" href="/catalog?category=wax">Wax</a></li>
 <li><a data-shop-category="merch" href="/catalog?category=merch">Merch</a></li>
 </ul>
+<div data-shop-category-filters></div>
 </dialog>
 <dialog class="shop-phone-only shop-phone-dialog" id="shop-search" aria-labelledby="shop-search-title">
 <form method="dialog"><h2 id="shop-search-title">Search</h2><button aria-label="Close search">×</button></form>
