@@ -93,3 +93,21 @@
 .product-related-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .product-related-grid .product-card h2{font-size:1rem;line-height:1.25;overflow-wrap:anywhere}
 @media(max-width:720px){.product-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.product-body .product-price,.catalog-card-price{color:#167d9b}
+.product-body .product-price.is-sale,.catalog-card-price.is-sale{color:#ad3b50}
+.product-price del,.catalog-card-price del{color:#626262;font-weight:400;margin-right:.25rem}
+.product-cash-price{color:#242424;margin:-.25rem 0 1rem;font-size:1.075rem}
+.product-cash-price span{font-size:.825rem;text-transform:uppercase;letter-spacing:.045em;font-weight:500}
+.product-card .flower-product-category{display:block;color:#626262;font-size:.72rem;text-transform:uppercase;letter-spacing:.045em;margin-top:.7rem}
+.catalog-grid .product-card h2,.product-related-grid .product-card h2{font-size:clamp(.88rem,1.15vw,1rem);line-height:1.32;font-weight:700;margin:.3rem 0 .35rem;overflow-wrap:anywhere}
+.product-card .catalog-card-price{font-size:.93rem;font-weight:600;margin:.25rem 0 .7rem;line-height:1.4}
+.product-card .flower-badge{position:absolute;left:.65rem;top:.65rem;background:#ad3b50;color:#fff;border-radius:20px;font-size:.7rem;line-height:1;padding:.45rem .65rem;font-weight:700;text-transform:uppercase;z-index:1}
+.product-card .flower-badge.is-new{background:#545bc2}
+.product-card .flower-badge.has-sale{top:2.55rem}
+.product-card .category-cart-action{margin-top:.5rem}
+.product-card .category-cart-action button,.product-card .category-cart-action a{display:grid;place-items:center;width:100%;box-sizing:border-box;min-height:42px;border:0;border-radius:4px;background:#f1efe9;color:#272727;line-height:1.2;font-family:inherit;font-size:.78rem;font-weight:700;text-transform:uppercase;text-decoration:none;cursor:pointer}
+@media(hover:hover) and (pointer:fine){
+  .product-card .category-cart-action{opacity:0;pointer-events:none}
+  .product-card:hover .category-cart-action,.product-card:focus-within .category-cart-action{opacity:1;pointer-events:auto}
+}

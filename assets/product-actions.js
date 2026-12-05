@@ -171,6 +171,25 @@
       close.focus();
     }
   }
+  function cardIcon(key) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", {
+      wishlist: "m12 3 2.7 5.6 6.3.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.5l6.3-.9L12 3Z",
+      compare: "M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4",
+      quick: "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Zm13 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"
+    }[key]);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1.65");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    svg.append(path);
+    return svg;
+  }
   window.storeProductActions = {
     mount(items, anchor) {
       for (const item of items) products.set(item.id, item);
@@ -185,6 +204,7 @@
       group.className = "product-card-actions";
       for (const [key, label, icon] of [["wishlist", "Add to wishlist", "☆"], ["compare", "Compare", "⇄"], ["quick", "Quick view", "◉"]]) {
         const control = button(icon, () => key === "quick" ? quickView(product) : toggle(key, product.id));
+        control.replaceChildren(cardIcon(key));
         control.title = label;
         control.setAttribute("aria-label", label + " · " + name(product));
         if (key !== "quick") {

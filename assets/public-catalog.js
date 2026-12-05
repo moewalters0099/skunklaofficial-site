@@ -42,6 +42,7 @@ function saveCart() {
   localStorage.setItem(cartKey, JSON.stringify([...cart]));
 }
 
+const featuredNewProducts = new Set(["776a2b5f-60d3-4224-a8b8-9551d3430493","de138cfc-eae7-51cb-8728-b9bd7f26f168","ddf3481a-f082-5ed4-98eb-522875278f2c","dd5e44a6-7e04-53d9-bd22-8bfee7415291","3fb126bb-353e-5dbb-8177-ce43c9dbfdc2","e208d8b5-16c3-5628-a2a7-7613ec59617e","8f65ff3b-c5fd-5b51-82ad-ef4d09b12266","52856661-91ac-4cd8-9023-32d3fdac0da2","ec6713b8-47d4-5033-8664-4c18517c58ef","c3c6f98f-97b3-5c5d-aab2-c250eea1193c"]);
 function buildProductCard(product, showCategory, isNew = false) {
   const card = make("article", "");
   card.className = "product-card";
@@ -59,11 +60,16 @@ function buildProductCard(product, showCategory, isNew = false) {
     const discounted = Number(product.originalPrice) > Number(product.price);
     const badge = product.stock === "0" || product.stock === 0 ? "Sold out"
       : discounted ? "−" + Math.round((1 - Number(product.price) / Number(product.originalPrice)) * 100) + "%"
-      : isNew ? "New" : "";
+      : (isNew || product.isNew || featuredNewProducts.has(product.id)) ? "New" : "";
     if (badge) {
       const label = make("span", badge);
       label.className = "flower-badge" + (badge === "New" ? " is-new" : "");
       link.append(label);
+      if (discounted && product.stock !== 0 && product.stock !== "0" && (isNew || product.isNew || featuredNewProducts.has(product.id))) {
+        const newBadge = make("span", "New");
+        newBadge.className = "flower-badge is-new has-sale";
+        link.append(newBadge);
+      }
     }
     const label = make("span", (product.subcategory || product.category).replaceAll("-", " "));
     label.className = "flower-product-category";
@@ -71,12 +77,56 @@ function buildProductCard(product, showCategory, isNew = false) {
   }
   link.append(make("h2", showCategory ? (product.displayName || [product.name, product.sku].filter(Boolean).join(" – ")) : product.name));
   const cost = make("p", "");
-  if (Number(product.originalPrice) > Number(product.price)) {
+  const discounted = Number(product.originalPrice) > Number(product.price);
+  cost.className = "catalog-card-price" + (discounted ? " is-sale" : "");
+  if (discounted) {
     cost.append(make("del", currency.format(Number(product.originalPrice))), " ");
   }
   cost.append(productPrice(product));
   card.append(link, cost);
   return card;
+}
+
+function renderCartAction(product, href) {
+  const action = make("div", "");
+  action.className = "category-cart-action";
+  const soldOut = stockUnits(product) <= 0;
+  if (soldOut || Object.keys(product.weightPrices ?? {}).length) {
+    const options = make("a", soldOut ? "Read more" : "Select options");
+    options.href = href;
+    action.append(options);
+    return action;
+  }
+
+  const button = make("button", "Add to cart");
+  button.type = "button";
+  button.setAttribute("aria-label", "Add " + product.name + " to cart");
+  const status = make("span", "");
+  status.className = "category-cart-status";
+  status.setAttribute("role", "status");
+  button.onclick = () => {
+    const previous = cart.get(product.id) ?? 0;
+    if (previous >= stockUnits(product)) {
+      button.textContent = "Stock limit reached";
+      status.textContent = "Stock limit reached for " + product.name;
+      return;
+    }
+    cart.set(product.id, previous + 1);
+    try {
+      saveCart();
+    } catch {
+      if (previous) cart.set(product.id, previous);
+      else cart.delete(product.id);
+      button.textContent = "Try again";
+      status.textContent = "Could not update your cart.";
+      return;
+    }
+    updateCartCounts();
+    button.textContent = "Added to cart";
+    status.textContent = product.name + " added to cart";
+  };
+  action.append(button, status);
+  return action;
 }
 
 function showCatalog(products, grid) {
@@ -289,55 +339,13 @@ function showCatalog(products, grid) {
     }
   }
 
-  function renderCartAction(product, href) {
-    const action = make("div", "");
-    action.className = "category-cart-action";
-    const soldOut = stockUnits(product) <= 0;
-    if (soldOut || Object.keys(product.weightPrices ?? {}).length) {
-      const options = make("a", soldOut ? "Read more" : "Select options");
-      options.href = href;
-      action.append(options);
-      return action;
-    }
-
-    const button = make("button", "Add to cart");
-    button.type = "button";
-    button.setAttribute("aria-label", "Add " + product.name + " to cart");
-    const status = make("span", "");
-    status.className = "category-cart-status";
-    status.setAttribute("role", "status");
-    button.onclick = () => {
-      const previous = cart.get(product.id) ?? 0;
-      if (previous >= stockUnits(product)) {
-        button.textContent = "Stock limit reached";
-        status.textContent = "Stock limit reached for " + product.name;
-        return;
-      }
-      cart.set(product.id, previous + 1);
-      try {
-        saveCart();
-      } catch {
-        if (previous) cart.set(product.id, previous);
-        else cart.delete(product.id);
-        button.textContent = "Try again";
-        status.textContent = "Could not update your cart.";
-        return;
-      }
-      updateCartCounts();
-      button.textContent = "Added to cart";
-      status.textContent = product.name + " added to cart";
-    };
-    action.append(button, status);
-    return action;
-  }
-
   function renderCard(product) {
-    const card = buildProductCard(product, categoryPage || phone?.matches, newProducts.has(product.id));
+    const card = buildProductCard(product, true, newProducts.has(product.id));
     const link = card.querySelector(".product-card-link");
     const actions = window.storeProductActions?.controls(product);
     if (actions) card.append(actions);
+    card.append(renderCartAction(product, link.href));
     if (showCartAction && phone.matches) {
-      card.append(renderCartAction(product, link.href));
       const photo = link.querySelector("img");
       photo?.addEventListener("click", (event) => {
         if (event.defaultPrevented || event.metaKey || event.ctrlKey ||
@@ -602,13 +610,8 @@ async function showProduct(products, root) {
     image.loading = index === 0 ? "eager" : "lazy";
     return { element: image, label: "Photo " + (index + 1) };
   });
-  let videoLink;
   const videoSource = await playableVideo(product.video_url);
   if (videoSource?.startsWith("https://")) {
-    videoLink = make("a", "Open product video");
-    videoLink.href = videoSource;
-    videoLink.target = "_blank";
-    videoLink.rel = "noopener noreferrer";
     if (/\.(mp4|webm)(?:[?#]|$)/i.test(videoSource)) {
       const video = make("video", "");
       video.src = videoSource;
@@ -693,14 +696,20 @@ async function showProduct(products, root) {
     }
     media.append(gallery);
   }
-  if (videoLink) media.append(videoLink);
   root.querySelector("h1").textContent = product.displayName || [product.name, product.sku].filter(Boolean).join(" – ");
   const priceLabel = root.querySelector("[data-price]");
   priceLabel.textContent = productPrice(product);
   if (Number(product.originalPrice) > Number(product.price)) {
     priceLabel.prepend(make("del", currency.format(Number(product.originalPrice))), " ");
   }
-  if (product.cashPrice) priceLabel.after(make("p", product.cashPrice));
+  priceLabel.classList.toggle("is-sale", Number(product.originalPrice) > Number(product.price));
+  if (product.cashPrice) {
+    const cash = make("p", "");
+    cash.className = "product-cash-price";
+    const label = make("span", "Cash price: ");
+    cash.append(label, make("strong", String(product.cashPrice).replace(/^cash price:\s*/i, "")));
+    priceLabel.after(cash);
+  }
   root.querySelector("[data-category-name]").textContent = [product.category, product.subcategory?.replaceAll("-", " ")].filter(Boolean).join(" / ");
   if (product.description_html || product.description) {
     const description = root.querySelector("[data-description]");
@@ -729,7 +738,14 @@ async function showProduct(products, root) {
   const matches = [...sameCategory.values()].sort((a, b) =>
     Number(b.subcategory === product.subcategory) - Number(a.subcategory === product.subcategory)
   ).slice(0, 5);
-  related.querySelector(".product-related-grid").append(...matches.map(item => buildProductCard(item, true)));
+  window.storeProductActions?.mount(products, root);
+  related.querySelector(".product-related-grid").append(...matches.map(item => {
+    const card = buildProductCard(item, true);
+    const actions = window.storeProductActions?.controls(item);
+    if (actions) card.append(actions);
+    card.append(renderCartAction(item, card.querySelector(".product-card-link").href));
+    return card;
+  }));
   related.hidden = !matches.length;
 
   const shippingSelect = root.querySelector("#product-shipping");

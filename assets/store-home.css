@@ -125,3 +125,8 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff}
   .store-categories .store-category-item details>div{left:0;right:auto;min-width:10rem;background:#fff;color:#222;border:1px solid #eee;box-shadow:0 8px 20px #0002}
   .store-categories .store-category-item details a:hover,.store-categories .store-category-item details a:focus-visible{text-decoration:underline}
 }
+
+.store-card-badge.is-new.has-sale{top:2.45rem}
+.store-card-badge.is-new{background:#545bc2}
+.store-card-price{color:#167d9b}
+.store-card-price.is-sale{color:#ad3b50}

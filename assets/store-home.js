@@ -137,11 +137,13 @@
     const soldOut = item.stock !== null && Number(item.stock) === 0;
     if (soldOut) {
       media.append(element("span", "store-card-badge", "Sold out"));
-    } else if (collection === "new") {
-      media.append(element("span", "store-card-badge is-new", "New"));
-    } else if (discounted) {
-      const percent = Math.round((1 - Number(item.price) / Number(item.originalPrice)) * 100);
-      media.append(element("span", "store-card-badge", "−" + percent + "%"));
+    } else {
+      const isNew = collection === "new" || item.isNew === true;
+      if (discounted) {
+        const percent = Math.round((1 - Number(item.price) / Number(item.originalPrice)) * 100);
+        media.append(element("span", "store-card-badge", "−" + percent + "%"));
+      }
+      if (isNew) media.append(element("span", "store-card-badge is-new" + (discounted ? " has-sale" : ""), "New"));
     }
     const category = (item.subcategory || item.category).replaceAll("-", " ");
     const name = item.displayName || [item.name, item.sku].filter(Boolean).join(" – ");
