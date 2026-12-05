@@ -42,6 +42,43 @@ function saveCart() {
   localStorage.setItem(cartKey, JSON.stringify([...cart]));
 }
 
+function buildProductCard(product, showCategory, isNew = false) {
+  const card = make("article", "");
+  card.className = "product-card";
+  const link = make("a", "");
+  link.href = "/product?id=" + encodeURIComponent(product.id);
+  link.className = "product-card-link";
+  if (product.photo_url?.startsWith("https://")) {
+    const photo = make("img", "");
+    photo.src = product.photo_url;
+    photo.alt = "";
+    photo.loading = "lazy";
+    link.append(photo);
+  }
+  if (showCategory) {
+    const discounted = Number(product.originalPrice) > Number(product.price);
+    const badge = product.stock === "0" || product.stock === 0 ? "Sold out"
+      : discounted ? "−" + Math.round((1 - Number(product.price) / Number(product.originalPrice)) * 100) + "%"
+      : isNew ? "New" : "";
+    if (badge) {
+      const label = make("span", badge);
+      label.className = "flower-badge" + (badge === "New" ? " is-new" : "");
+      link.append(label);
+    }
+    const label = make("span", (product.subcategory || product.category).replaceAll("-", " "));
+    label.className = "flower-product-category";
+    link.append(label);
+  }
+  link.append(make("h2", showCategory ? (product.displayName || [product.name, product.sku].filter(Boolean).join(" – ")) : product.name));
+  const cost = make("p", "");
+  if (Number(product.originalPrice) > Number(product.price)) {
+    cost.append(make("del", currency.format(Number(product.originalPrice))), " ");
+  }
+  cost.append(productPrice(product));
+  card.append(link, cost);
+  return card;
+}
+
 function showCatalog(products, grid) {
   window.storeProductActions?.mount(products, grid);
   const requestedCategory = new URLSearchParams(location.search).get("category");
@@ -295,39 +332,8 @@ function showCatalog(products, grid) {
   }
 
   function renderCard(product) {
-    const card = make("article", "");
-    card.className = "product-card";
-    const link = make("a", "");
-    link.href = "/product?id=" + encodeURIComponent(product.id);
-    link.className = "product-card-link";
-    if (product.photo_url?.startsWith("https://")) {
-      const photo = make("img", "");
-      photo.src = product.photo_url;
-      photo.alt = "";
-      photo.loading = "lazy";
-      link.append(photo);
-    }
-    if (categoryPage || phone?.matches) {
-      const discounted = Number(product.originalPrice) > Number(product.price);
-      const badge = product.stock === "0" || product.stock === 0 ? "Sold out"
-        : discounted ? "−" + Math.round((1 - Number(product.price) / Number(product.originalPrice)) * 100) + "%"
-        : newProducts.has(product.id) ? "New" : "";
-      if (badge) {
-        const label = make("span", badge);
-        label.className = "flower-badge" + (badge === "New" ? " is-new" : "");
-        link.append(label);
-      }
-      const label = make("span", (product.subcategory || product.category).replaceAll("-", " "));
-      label.className = "flower-product-category";
-      link.append(label);
-    }
-    link.append(make("h2", categoryPage ? (product.displayName || [product.name, product.sku].filter(Boolean).join(" – ")) : product.name));
-    const cost = make("p", "");
-    if (Number(product.originalPrice) > Number(product.price)) {
-      cost.append(make("del", currency.format(Number(product.originalPrice))), " ");
-    }
-    cost.append(productPrice(product));
-    card.append(link, cost);
+    const card = buildProductCard(product, categoryPage || phone?.matches, newProducts.has(product.id));
+    const link = card.querySelector(".product-card-link");
     const actions = window.storeProductActions?.controls(product);
     if (actions) card.append(actions);
     if (showCartAction && phone.matches) {
@@ -347,10 +353,10 @@ function showCatalog(products, grid) {
 }
 
 const shipping = [
-  ["Standard · 5–7 days", 3500],
-  ["Ground · 3–7 days", 5000],
-  ["Priority · 2–3 days", 10000],
-  ["Express · 1–2 days", 20000],
+  ["Standard · 5–7 days", 3500, 5, 7],
+  ["Ground · 3–7 days", 5000, 3, 7],
+  ["Priority · 2–3 days", 10000, 2, 3],
+  ["Express · 1–2 days", 20000, 1, 2],
 ];
 
 function renderCart(products, panel) {
@@ -696,10 +702,56 @@ async function showProduct(products, root) {
   }
   if (product.cashPrice) priceLabel.after(make("p", product.cashPrice));
   root.querySelector("[data-category-name]").textContent = [product.category, product.subcategory?.replaceAll("-", " ")].filter(Boolean).join(" / ");
-  if (product.description) {
-    root.querySelector("[data-description]").textContent = product.description;
+  if (product.description_html || product.description) {
+    const description = root.querySelector("[data-description]");
+    if (product.description_html) {
+      const doc = new DOMParser().parseFromString(product.description_html, "text/html");
+      const tags = new Set(["p", "br", "ul", "ol", "li", "b", "strong", "em", "i", "div", "span", "h2", "h3", "h4", "dl", "dt", "dd", "table", "caption", "thead", "tbody", "tr", "th", "td"]);
+      function appendText(parent, node) {
+        if (node.nodeType === Node.TEXT_NODE) parent.append(node.textContent);
+        if (node.nodeType !== Node.ELEMENT_NODE || /^(SCRIPT|STYLE|IFRAME|TEMPLATE)$/.test(node.tagName)) return;
+        const tag = node.localName;
+        const child = tags.has(tag) ? document.createElement(tag) : parent;
+        if (child !== parent) parent.append(child);
+        node.childNodes.forEach(item => appendText(child, item));
+      }
+      doc.body.childNodes.forEach(item => appendText(description, item));
+    } else {
+      description.textContent = product.description;
+    }
     root.querySelector("[data-product-description]").hidden = false;
   }
+  const related = root.querySelector("[data-related]");
+  const sameCategory = new Map();
+  for (const item of products) {
+    if (item.id !== id && item.category === product.category) sameCategory.set(item.id, item);
+  }
+  const matches = [...sameCategory.values()].sort((a, b) =>
+    Number(b.subcategory === product.subcategory) - Number(a.subcategory === product.subcategory)
+  ).slice(0, 5);
+  related.querySelector(".product-related-grid").append(...matches.map(item => buildProductCard(item, true)));
+  related.hidden = !matches.length;
+
+  const shippingSelect = root.querySelector("#product-shipping");
+  shipping.forEach(([label], index) => shippingSelect.add(new Option(label, index)));
+  const selected = new URLSearchParams(location.search).get("shipping");
+  if (selected !== null && shipping[Number(selected)]) shippingSelect.value = String(Number(selected));
+  const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const today = new Date();
+  function deliveryDate(days) {
+    const date = new Date(today);
+    date.setDate(date.getDate() + days);
+    return dateFormat.format(date);
+  }
+  function updateDelivery() {
+    const method = shipping[Number(shippingSelect.value)];
+    root.querySelector("[data-delivery]").textContent = method
+      ? deliveryDate(method[2]) + " – " + deliveryDate(method[3])
+      : "Choose a shipping method at checkout for an estimate.";
+  }
+  shippingSelect.onchange = updateDelivery;
+  updateDelivery();
+
   const form = root.querySelector("form");
   const quantity = form.elements.quantity;
   let weightSelect;
@@ -719,7 +771,21 @@ async function showProduct(products, root) {
     form.prepend(label);
   }
   const stock = stockUnits(product);
-  quantity.max = String(stock);
+  function availableQuantity() {
+    const reserved = cartLines(new Map([[id, product]])).reduce((sum, line) => sum + line.remaining, 0);
+    return Math.max(0, stock - reserved);
+  }
+  function updateQuantityLimit() {
+    quantity.max = String(Math.max(1, availableQuantity()));
+  }
+  updateQuantityLimit();
+  for (const button of form.querySelectorAll("[data-quantity-step]")) {
+    button.onclick = () => {
+      updateQuantityLimit();
+      const next = (Number(quantity.value) || 1) + Number(button.dataset.quantityStep);
+      quantity.value = String(Math.max(1, Math.min(Number(quantity.max), next)));
+    };
+  }
   if (stock < 1) {
     form.hidden = true;
     message.textContent = "Out of stock";
@@ -745,7 +811,8 @@ async function showProduct(products, root) {
       message.textContent = "Your browser could not save the cart.";
       return;
     }
-    if (event.submitter?.value === "checkout") location.assign("/checkout");
+    updateQuantityLimit();
+    if (event.submitter?.value === "checkout") location.assign("/checkout?shipping=" + shippingSelect.value);
     else openCart(products, product.name + " added to your cart.");
   };
   root.hidden = false;
