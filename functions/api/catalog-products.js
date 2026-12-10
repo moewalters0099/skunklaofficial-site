@@ -1,10 +1,4 @@
-import catalogSnapshot from "../../review/catalog-snapshot.js";
-
-export async function onRequestGet({ env, request }) {
-  if (/^[a-z0-9-]+\.skunklaofficial\.pages\.dev$/.test(new URL(request.url).hostname)) {
-    return Response.json(catalogSnapshot, { headers: { "Cache-Control": "no-store" } });
-  }
-
+export async function onRequestGet({ env }) {
   const { results } = await env.DB.prepare(
     "SELECT id, details FROM admin_records WHERE kind = 'products' AND json_extract(details, '$.status') = 'active' ORDER BY updated_at DESC, id"
   ).all();
