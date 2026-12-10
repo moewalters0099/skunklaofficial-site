@@ -443,89 +443,127 @@ const testWallets = [
   {
     "name": "USDT",
     "network": "Tron Nile (TRC-20 demo)",
+    "label": "Tron (TRC-20)",
     "address": "TPoiiPeC7vomCMnFaWYqo8FBUHvp4k9Nbt"
   },
   {
     "name": "USDT",
     "network": "Ethereum Sepolia (ERC-20 demo)",
+    "label": "Ethereum (ERC-20)",
     "address": "0x3edb639757a3915d5138505368dce773ce7c359c"
   },
   {
     "name": "USDT",
     "network": "Polygon Amoy (demo)",
+    "label": "Polygon PoS",
     "address": "0x3edb639757a3915d5138505368dce773ce7c359c"
   },
   {
     "name": "USDT",
     "network": "Solana Devnet (demo)",
+    "label": "Solana",
     "address": "HqyUY6b45QcECqMdZZA3G58XCSbLMW3TiCiStncpbxsz"
   }
 ];
 
 function showWallets(target, order) {
-  target.replaceChildren(make("h3", walletDemo ? "Test wallet options" : "Pay with crypto"));
-  if (!order.wallets.length) {
-    target.append(make("p", "No wallet is available right now. Contact SKUNKLA with your order reference."));
-    return;
-  }
-
-  const label = make("label", "Coin and network");
-  label.htmlFor = "checkout-wallet-choice";
-  const select = make("select", "");
-  select.id = label.htmlFor;
-  order.wallets.forEach((wallet, index) => select.add(new Option(wallet.name + " · " + wallet.network, index)));
-
-  const info = make("div", "");
-  info.className = "checkout-wallet-info";
-  const network = make("strong", "");
-  const address = make("code", "");
+  const title = make("h3", walletDemo ? "Test wallet options" : "Pay with crypto");
   const amount = make("strong", price(order.total));
   amount.dataset.walletAmount = "";
-  const image = make("img", "");
-  image.width = 184;
-  image.height = 184;
-  const copy = make("button", "Copy address");
-  copy.type = "button";
-  const status = make("p", "");
-  status.setAttribute("role", "status");
+  const total = make("p", "Amount due (USD) ");
+  total.append(amount);
+  const view = make("div", "");
+  target.replaceChildren(title, total, make("p", walletDemo
+    ? "Staging demo. These test addresses are for checking the layout and QR codes. Do not send funds."
+    : "Confirm the network before sending. The QR code contains the receiving address. Use your wallet’s conversion for the USD amount due."), view);
 
-  function showSelection() {
-    const wallet = order.wallets[Number(select.value)];
-    network.textContent = wallet.name + " · " + wallet.network;
-    address.textContent = wallet.address;
-    image.alt = wallet.name + " receiving address QR code on " + wallet.network;
+  const coins = new Map([
+    ["BTC", "Bitcoin (BTC)"],
+    ["ETH", "Ethereum (ETH)"],
+    ["USDT", "Tether USD (USDT)"]
+  ]);
+  function button(label, action, primary = false) {
+    const control = make("button", label);
+    control.type = "button";
+    if (primary) control.className = "checkout-wallet-primary";
+    control.onclick = action;
+    return control;
+  }
+  function display(content, focus, moveFocus = true) {
+    view.replaceChildren(content);
+    if (moveFocus) focus.focus();
+  }
+  function choices() {
+    const controls = make("div", "");
+    controls.className = "checkout-wallet-choices";
+    return controls;
+  }
+  function chooseCoin(focusCoin) {
+    const controls = choices();
+    let focus;
+    for (const [coin, label] of coins) {
+      const wallets = order.wallets.filter((wallet) => wallet.name.trim().toUpperCase() === coin);
+      if (!wallets.length) continue;
+      const control = button(label, () => {
+        if (coin === "USDT" || wallets.length > 1) chooseNetwork(coin, wallets);
+        else showDetails(coin, wallets[0], () => chooseCoin(coin), "Change payment method");
+      }, coin === "USDT");
+      controls.append(control);
+      if (coin === focusCoin) focus = control;
+    }
+    if (!controls.children.length) controls.append(make("p", "No wallet is available right now. Contact SKUNKLA with your order reference."));
+    display(controls, focus, Boolean(focus));
+  }
+  function chooseNetwork(coin, wallets, previousWallet) {
+    const panel = make("div", "");
+    panel.className = "checkout-wallet-network";
+    const heading = make("h4", "Choose your " + coin + " network");
+    heading.tabIndex = -1;
+    const controls = choices();
+    let focus = heading;
+    for (const wallet of wallets) {
+      const control = button(wallet.label ?? wallet.network, () => {
+        showDetails(coin, wallet, () => chooseNetwork(coin, wallets, wallet), "Change network");
+      });
+      controls.append(control);
+      if (wallet === previousWallet) focus = control;
+    }
+    panel.append(heading, controls, button("Back to payment methods", () => chooseCoin(coin)));
+    display(panel, focus);
+  }
+  function showDetails(coin, wallet, goBack, backLabel) {
+    const info = make("div", "");
+    info.className = "checkout-wallet-info";
+    const network = make("h4", coins.get(coin) + " · " + wallet.network);
+    network.tabIndex = -1;
+    const address = make("code", wallet.address);
+    const image = make("img", "");
+    image.width = 184;
+    image.height = 184;
+    image.alt = coin + " receiving address QR code on " + wallet.network;
+    const status = make("p", "");
+    status.setAttribute("role", "status");
     try {
       const qr = window.qrcode(0, "M");
       qr.addData(wallet.address);
       qr.make();
       image.src = qr.createDataURL(4, 16);
-      image.hidden = false;
-      status.textContent = "";
     } catch {
       image.hidden = true;
       status.textContent = "QR code unavailable. Copy the address instead.";
     }
+    const copy = button("Copy address", async () => {
+      try {
+        await navigator.clipboard.writeText(wallet.address);
+        status.textContent = "Address copied.";
+      } catch {
+        status.textContent = "Select the displayed address to copy it.";
+      }
+    });
+    info.append(network, address, image, copy, status, button(backLabel, goBack));
+    display(info, network);
   }
-
-  copy.onclick = async () => {
-    const copied = order.wallets[Number(select.value)];
-    try {
-      await navigator.clipboard.writeText(copied.address);
-      if (order.wallets[Number(select.value)] === copied) status.textContent = "Address copied.";
-    } catch {
-      status.textContent = "Select the displayed address to copy it.";
-    }
-  };
-
-  const total = make("p", "Amount due (USD) ");
-  total.append(amount);
-  info.append(network, total, address, image, copy, status);
-  target.append(make("p", walletDemo
-    ? "Staging demo. These test addresses are for checking the layout and QR codes. Do not send funds."
-    : "Confirm the network before sending. The QR code contains the receiving address. Use your wallet’s conversion for the USD amount due."),
-    label, select, info);
-  select.onchange = showSelection;
-  showSelection();
+  chooseCoin();
 }
 
 function setupCart(products, panel) {
