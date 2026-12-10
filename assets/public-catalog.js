@@ -430,9 +430,36 @@ function renderCart(products, panel) {
 
 const walletDemo = location.hostname === "wallet-checkout-preview.skunklaofficial.pages.dev";
 const testWallets = [
-  { name: "BTC", network: "Bitcoin Testnet", address: "mkZn4mKj1fKStAsvGdLaYbLbnWqQT3uJno" },
-  { name: "USDC", network: "Ethereum Sepolia", address: "0x3edb639757a3915d5138505368dce773ce7c359c" },
-  { name: "USDC", network: "Base Sepolia", address: "0x1aa8a981fdbfae98f5a9dfbf01701f60257b9941" },
+  {
+    "name": "BTC",
+    "network": "Bitcoin Testnet",
+    "address": "mkZn4mKj1fKStAsvGdLaYbLbnWqQT3uJno"
+  },
+  {
+    "name": "ETH",
+    "network": "Ethereum Sepolia",
+    "address": "0x3edb639757a3915d5138505368dce773ce7c359c"
+  },
+  {
+    "name": "USDT",
+    "network": "Tron Nile (TRC-20 demo)",
+    "address": "TPoiiPeC7vomCMnFaWYqo8FBUHvp4k9Nbt"
+  },
+  {
+    "name": "USDT",
+    "network": "Ethereum Sepolia (ERC-20 demo)",
+    "address": "0x3edb639757a3915d5138505368dce773ce7c359c"
+  },
+  {
+    "name": "USDT",
+    "network": "Polygon Amoy (demo)",
+    "address": "0x3edb639757a3915d5138505368dce773ce7c359c"
+  },
+  {
+    "name": "USDT",
+    "network": "Solana Devnet (demo)",
+    "address": "HqyUY6b45QcECqMdZZA3G58XCSbLMW3TiCiStncpbxsz"
+  }
 ];
 
 function showWallets(target, order) {
