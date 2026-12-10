@@ -424,46 +424,89 @@ function renderCart(products, panel) {
   panel.querySelector("[data-cart-empty]").hidden = rows.length > 0;
   panel.querySelector("[data-checkout]").hidden = units === 0;
   panel.dataset.total = subtotal + fee;
+  const demoAmount = walletDemo && panel.querySelector("[data-wallet-amount]");
+  if (demoAmount) demoAmount.textContent = price(subtotal + fee);
 }
 
+const walletDemo = location.hostname === "wallet-checkout-preview.skunklaofficial.pages.dev";
+const testWallets = [
+  { name: "BTC", network: "Bitcoin Testnet", address: "mkZn4mKj1fKStAsvGdLaYbLbnWqQT3uJno" },
+  { name: "USDC", network: "Ethereum Sepolia", address: "0x3edb639757a3915d5138505368dce773ce7c359c" },
+  { name: "USDC", network: "Base Sepolia", address: "0x1aa8a981fdbfae98f5a9dfbf01701f60257b9941" },
+];
+
 function showWallets(target, order) {
-  target.replaceChildren(make("h3", "Pay with crypto"), make("p", "Order total: " + price(order.total)));
+  target.replaceChildren(make("h3", walletDemo ? "Test wallet options" : "Pay with crypto"));
   if (!order.wallets.length) {
     target.append(make("p", "No wallet is available right now. Contact SKUNKLA with your order reference."));
     return;
   }
-  target.append(make("p", "Choose one wallet. Confirm the network and use your wallet’s USD conversion for the total shown."));
-  for (const wallet of order.wallets) {
-    const details = make("details", "");
-    details.className = "cart-summary";
-    details.append(make("summary", wallet.name + " · " + wallet.network));
-    const address = make("p", wallet.address);
-    address.style.overflowWrap = "anywhere";
-    details.append(address);
-    if (/^data:image\/(png|jpeg);base64,/.test(wallet.qr_image ?? "")) {
-      const image = make("img", "");
-      image.src = wallet.qr_image;
-      image.alt = wallet.name + " wallet QR code";
-      image.style.cssText = "display:block;max-width:100%;width:200px;height:auto;background:#fff;padding:8px";
-      details.append(image);
+
+  const label = make("label", "Coin and network");
+  label.htmlFor = "checkout-wallet-choice";
+  const select = make("select", "");
+  select.id = label.htmlFor;
+  order.wallets.forEach((wallet, index) => select.add(new Option(wallet.name + " · " + wallet.network, index)));
+
+  const info = make("div", "");
+  info.className = "checkout-wallet-info";
+  const network = make("strong", "");
+  const address = make("code", "");
+  const amount = make("strong", price(order.total));
+  amount.dataset.walletAmount = "";
+  const image = make("img", "");
+  image.width = 184;
+  image.height = 184;
+  const copy = make("button", "Copy address");
+  copy.type = "button";
+  const status = make("p", "");
+  status.setAttribute("role", "status");
+
+  function showSelection() {
+    const wallet = order.wallets[Number(select.value)];
+    network.textContent = wallet.name + " · " + wallet.network;
+    address.textContent = wallet.address;
+    image.alt = wallet.name + " receiving address QR code on " + wallet.network;
+    try {
+      const qr = window.qrcode(0, "M");
+      qr.addData(wallet.address);
+      qr.make();
+      image.src = qr.createDataURL(4, 16);
+      image.hidden = false;
+      status.textContent = "";
+    } catch {
+      image.hidden = true;
+      status.textContent = "QR code unavailable. Copy the address instead.";
     }
-    const button = make("button", "Copy wallet address");
-    button.type = "button";
-    button.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(wallet.address);
-        button.textContent = "Copied";
-      } catch {
-        button.textContent = "Select the address to copy it";
-      }
-    };
-    details.append(button);
-    target.append(details);
   }
+
+  copy.onclick = async () => {
+    const copied = order.wallets[Number(select.value)];
+    try {
+      await navigator.clipboard.writeText(copied.address);
+      if (order.wallets[Number(select.value)] === copied) status.textContent = "Address copied.";
+    } catch {
+      status.textContent = "Select the displayed address to copy it.";
+    }
+  };
+
+  const total = make("p", "Amount due (USD) ");
+  total.append(amount);
+  info.append(network, total, address, image, copy, status);
+  target.append(make("p", walletDemo
+    ? "Staging demo. These test addresses are for checking the layout and QR codes. Do not send funds."
+    : "Confirm the network before sending. The QR code contains the receiving address. Use your wallet’s conversion for the USD amount due."),
+    label, select, info);
+  select.onchange = showSelection;
+  showSelection();
 }
 
 function setupCart(products, panel) {
   const checkout = Boolean(document.querySelector("[data-checkout-page]"));
+  if (checkout && walletDemo && !cart.size) {
+    const sample = products.find((product) => product.sku === "STAGE-0-0");
+    if (sample && stockUnits(sample) > 0) cart.set(sample.id, 1);
+  }
   const summary = `
     <h2>Order summary</h2>
     <p data-cart-message role="status"></p>
@@ -520,6 +563,12 @@ function setupCart(products, panel) {
   if (!checkout) return;
   const form = panel.querySelector("[data-order-form]");
   const result = panel.querySelector("[data-order-result]");
+  if (walletDemo) {
+    form.onsubmit = (event) => event.preventDefault();
+    panel.querySelector("[data-checkout]").replaceChildren(make("p", "Staging preview. Order submission is disabled."));
+    showWallets(panel.querySelector("[data-wallets]"), { total: Number(panel.dataset.total), wallets: testWallets });
+    return;
+  }
   let orderId;
   form.onsubmit = async (event) => {
     event.preventDefault();
