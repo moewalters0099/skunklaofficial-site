@@ -158,3 +158,22 @@ document.querySelector("#logout").addEventListener("click", async () => {
     status.textContent = error.message;
   }
 })();
+
+
+async function loadPublicBlogCount() {
+  const counter = document.querySelector("#public-blog-count");
+  if (!counter) return;
+
+  try {
+    const response = await fetch("/blog/", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Public blog unavailable");
+    const blog = new DOMParser().parseFromString(await response.text(), "text/html");
+    const grid = blog.querySelector("#guide-results .blog-grid");
+    if (!grid) throw new Error("Public blog listing missing");
+    counter.textContent = String(grid.querySelectorAll(":scope > article.feature").length);
+  } catch {
+    counter.textContent = "Unavailable";
+  }
+}
+
+void loadPublicBlogCount();
