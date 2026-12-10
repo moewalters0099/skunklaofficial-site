@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Admin dashboard | SKUNKLA</title>
   <link rel="stylesheet" href="/admin/dashboard.css?v=27c3c5a921df">
-  <script src="/admin/blog-editor.js?v=8cdf4c23c31e" defer></script>
+  <script src="/admin/blog-editor.js?v=public-count-1" defer></script>
   <script src="/admin/workspace.js?v=ae2b938868b0" defer></script>
   <script src="/admin/records.js?v=catalog-import-1" defer></script>
   <script src="/admin/orders.js?v=c17b6084499a" defer></script>
@@ -63,8 +63,9 @@
       <h1>Analytics</h1>
       <div class="metrics">
         <a href="#catalog"><strong id="category-count">—</strong>Catalog categories</a>
-        <a href="#posts-view"><strong id="published-count">—</strong>Published posts</a>
-        <a href="#posts-view"><strong id="draft-count">—</strong>Drafts</a>
+        <a href="/admin/editor.html"><strong id="public-blog-count" aria-live="polite">Loading…</strong>Published blog posts</a>
+        <a href="#posts-view"><strong id="published-count">—</strong>Built-in editor published posts</a>
+        <a href="#posts-view"><strong id="draft-count">—</strong>Built-in editor drafts</a>
       </div>
     </section>
     <section id="inventory" data-view hidden>
