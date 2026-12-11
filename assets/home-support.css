@@ -1,0 +1,83 @@
+.home-support {
+  position: fixed;
+  z-index: 5;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+  max-width: calc(100% - 32px);
+  color: #22211d;
+}
+.home-support [hidden], .home-support[hidden] { display: none; }
+.home-support button, .home-support input, .home-support textarea { font: inherit; }
+.home-support button { cursor: pointer; }
+.home-support :is(button, a, input, textarea):focus-visible {
+  outline: 2px solid #594300;
+  outline-offset: 3px;
+}
+.home-support-launcher {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid #e6bf3a;
+  border-radius: 50%;
+  background: #f9d650;
+  color: #22211d;
+  box-shadow: 0 4px 16px #19160f30;
+}
+.home-support-panel {
+  width: min(310px, calc(100vw - 32px));
+  max-height: calc(100dvh - 104px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid #eee6c8;
+  border-radius: 16px;
+  background: #fffdf7;
+  box-shadow: 0 6px 22px #19160f25;
+}
+.home-support-heading {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.home-support-heading h2 { margin: 0; color: inherit; font-size: 1rem; line-height: 1.4; }
+.home-support-close {
+  flex: 0 0 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #f6efda;
+  color: inherit;
+}
+.home-support-actions { display: grid; gap: 8px; }
+.home-support-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #d7b63e;
+  border-radius: 8px;
+  background: #fff;
+  color: #403100;
+  text-align: left;
+}
+.home-support-actions button:hover { background: #fff0b5; }
+.home-support-content p { margin: 0 0 10px; line-height: 1.4; color: inherit; }
+.home-support-content nav { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.home-support-content nav a { color: #594300; }
+.home-support-content label { display: grid; gap: 4px; margin-top: 8px; font-weight: 600; }
+.home-support-content input, .home-support-content textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid #877c65;
+  border-radius: 8px;
+  color: #22211d;
+  background: #fff;
+}
+@media (max-width: 800px) {
+  .home-support { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .home-support-panel { max-height: calc(100dvh - 172px - env(safe-area-inset-bottom)); }
+}
