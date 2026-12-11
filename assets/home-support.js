@@ -5,9 +5,7 @@ if (support) {
   const panel = support.querySelector(".home-support-panel");
   const close = support.querySelector(".home-support-close");
   const actions = support.querySelector(".home-support-actions");
-  const question = support.querySelector("[data-support-question]");
   const more = support.querySelector("[data-support-more]");
-  const message = support.querySelector("[data-support-message]");
   const intro = support.querySelector("[data-support-intro]");
 
   function setOpen(open) {
@@ -16,7 +14,6 @@ if (support) {
     if (open) {
       actions.hidden = false;
       intro.hidden = true;
-      message.hidden = true;
     }
   }
 
@@ -50,11 +47,6 @@ if (support) {
   close.addEventListener("click", dismiss);
   support.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) dismiss();
-  });
-  question.addEventListener("click", () => {
-    actions.hidden = true;
-    message.hidden = false;
-    message.querySelector("input").focus();
   });
   more.addEventListener("click", () => {
     actions.hidden = true;
