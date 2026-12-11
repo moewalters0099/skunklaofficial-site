@@ -38,7 +38,7 @@
     api.customStyle = {
       visibility: {
         desktop: { position: "br", xOffset: 16, yOffset: 16 },
-        mobile: { position: "br", xOffset: 16, yOffset: document.querySelector(".store-bottom") ? 84 : 16 }
+        mobile: { position: "br", xOffset: 16, yOffset: document.querySelector(".store-bottom, .shop-phone-bottom") ? 84 : 16 }
       }
     };
     api.onLoad = openChat;
