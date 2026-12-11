@@ -22,15 +22,9 @@
 .contact-channel:focus-visible { outline:2px solid #333; outline-offset:4px; }
 @media (max-width:700px) { .contact-channel-grid { grid-template-columns:minmax(0,1fr); } }
 .contact-support { max-width:30rem; margin-top:22px; }
-.contact-support summary { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 20px; border-radius:999px; background:#22211d; color:#fff; font-weight:700; cursor:pointer; list-style:none; }
-.contact-support summary::-webkit-details-marker { display:none; }
-.contact-support summary:focus-visible { outline:2px solid #22211d; outline-offset:4px; }
-.contact-support-panel { display:grid; gap:12px; margin-top:12px; padding:20px; border:1px solid #e8e8e8; border-radius:16px; background:#fff; }
-.contact-support-panel h2, .contact-support-panel p { margin:0; }
-.contact-support-panel p { color:#555; }
-.contact-support-panel label { display:grid; gap:5px; font-weight:600; }
-.contact-support-panel input, .contact-support-panel textarea { width:100%; min-height:44px; border:1px solid #767676; border-radius:8px; padding:10px; font:inherit; }
-</style><link rel="stylesheet" href="/assets/store-footer.css?v=2"><link rel="stylesheet" href="/assets/blog-home-footer.css"><link rel="stylesheet" href="/assets/blog-home-banner.css"><script defer src="/assets/public-header-cart.js"></script></head>
+.contact-support button { font:inherit; border:0; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 20px; border-radius:999px; background:#22211d; color:#fff; font-weight:700; cursor:pointer; list-style:none; }
+.contact-support button:focus-visible { outline:2px solid #22211d; outline-offset:4px; }
+</style><link rel="stylesheet" href="/assets/store-footer.css?v=2"><link rel="stylesheet" href="/assets/blog-home-footer.css"><link rel="stylesheet" href="/assets/blog-home-banner.css"><script defer src="/assets/public-header-cart.js"></script><script defer src="/assets/support-chat.js"></script></head>
 <body class="public-yellow-accent"><a class="skip-link" href="#main">Skip to content</a><div class="store-announcement">
 <span>Pay securely via Crypto Currencies only</span><strong>New products added every week at SKUNKLA Official</strong>
 <nav aria-label="Contact channels"><a href="https://signal.me/#eu/8XXzdWJToxN0ODM6aFbdc1L-tiFlsJLUzh_gIi105iJSDX9oMRRLI7dYgXH86Oyo"><img src="https://skunkla.com/wp-content/uploads/2026/06/SIGNAL-ICON.png" alt="" width="28" height="28"> Signal</a><a href="https://t.me/skunksupportla"><img src="https://skunkla.com/wp-content/uploads/2026/06/TELEGRAM-ICON.png" alt="" width="28" height="28"> Telegram</a><a href="https://tatohome.org/Skunktouchdowns"><img src="/assets/contact/tato-talk.png" alt="" width="28" height="28" style="filter:grayscale(1) brightness(.72) contrast(4) invert(1)"> Tato Talk</a></nav>
@@ -43,15 +37,11 @@
       <p class="contact-tag">Get in touch</p>
       <h1 id="contact-title">We’re Here — Reach Out Anytime.</h1>
       <p class="contact-lead">Have a question about SKUNKLA, the catalog, or our guides? Reach us through Signal, Telegram, or Tato Talk.</p>
-      <details class="contact-support">
-        <summary>Chat with support</summary>
-        <div class="contact-support-panel">
-          <h2>Leave a message</h2>
-          <p>Staging preview. Message sending is disabled.</p>
-          <label>Email address <input type="email"></label>
-          <label>Message <textarea rows="3"></textarea></label>
-        </div>
-      </details>
+      <div class="contact-support">
+        <button type="button" data-open-support-chat>Chat with support</button>
+        <p data-support-chat-status role="status"></p>
+      <a data-support-chat-fallback hidden href="https://tawk.to/chat/6b1c1149ed2a8c43ef16eaac/1k9iq72am" target="_blank" rel="noopener">Open tawk.to chat in a new tab</a>
+      </div>
     </div>
   </section>
   <section id="contact-channels" class="contact-channels contact-wrap" aria-labelledby="channel-heading">
