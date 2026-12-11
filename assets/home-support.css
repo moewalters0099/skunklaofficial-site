@@ -85,3 +85,9 @@
 .home-support-feedback p { margin: 8px 0; color: #22211d; }
 .home-support-feedback p:empty { display: none; }
 .home-support-feedback a { color: #594300; }
+
+@media (max-width: 800px) {
+  body:not(:has(.store-bottom)) [data-floating-support] {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
