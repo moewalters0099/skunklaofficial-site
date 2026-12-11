@@ -10,7 +10,6 @@ if (support) {
 
   function setOpen(open) {
     panel.hidden = !open;
-    launcher.setAttribute("aria-expanded", String(open));
     if (open) {
       actions.hidden = false;
       intro.hidden = true;
@@ -36,14 +35,6 @@ if (support) {
   setOpen(!dismissed);
   support.hidden = false;
 
-  launcher.addEventListener("click", () => {
-    if (!panel.hidden) {
-      dismiss();
-      return;
-    }
-    setOpen(true);
-    close.focus();
-  });
   close.addEventListener("click", dismiss);
   support.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) dismiss();
