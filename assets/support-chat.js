@@ -1,25 +1,27 @@
 (() => {
-  const opener = document.querySelector("[data-open-support-chat]");
-  if (!opener) return;
+  const openers = [...document.querySelectorAll("[data-open-support-chat]")];
+  if (!openers.length) return;
 
   const api = window.Tawk_API = window.Tawk_API || {};
   const fallback = document.querySelector("[data-support-chat-fallback]");
   const status = document.querySelector("[data-support-chat-status]");
   const home = document.querySelector("[data-home-support]");
+  let lastOpener;
   let script;
   let timeout;
 
   function unavailable() {
     window.clearTimeout(timeout);
-    opener.disabled = false;
+    openers.forEach((button) => { button.disabled = false; });
     status.textContent = "The in-page chat couldn’t load.";
     fallback.hidden = false;
+    if (home) home.querySelector(".home-support-panel").hidden = false;
   }
 
   function openChat() {
     if (typeof api.maximize === "function") {
       window.clearTimeout(timeout);
-      opener.disabled = false;
+      openers.forEach((button) => { button.disabled = false; });
       status.textContent = "";
       fallback.hidden = true;
       api.showWidget();
@@ -27,7 +29,7 @@
       return;
     }
 
-    opener.disabled = true;
+    openers.forEach((button) => { button.disabled = true; });
     status.textContent = "Opening support chat…";
     timeout = window.setTimeout(unavailable, 12000);
     if (script) return;
@@ -45,7 +47,8 @@
     api.onChatMinimized = () => {
       api.hideWidget();
       if (home) home.hidden = false;
-      opener.focus();
+      const focusTarget = lastOpener?.getClientRects().length ? lastOpener : home?.querySelector(".home-support-launcher");
+      focusTarget?.focus();
     };
     window.Tawk_LoadStart = new Date();
     script = document.createElement("script");
@@ -60,5 +63,10 @@
     document.head.append(script);
   }
 
-  opener.addEventListener("click", openChat);
+  openers.forEach((button) => {
+    button.addEventListener("click", () => {
+      lastOpener = button;
+      openChat();
+    });
+  });
 })();
