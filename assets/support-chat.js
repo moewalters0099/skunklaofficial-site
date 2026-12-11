@@ -6,6 +6,7 @@
   const fallback = document.querySelector("[data-support-chat-fallback]");
   const status = document.querySelector("[data-support-chat-status]");
   const home = document.querySelector("[data-home-support]");
+  if (home?.hasAttribute("data-floating-support")) home.hidden = false;
   let lastOpener;
   let script;
   let timeout;
@@ -37,7 +38,7 @@
     api.customStyle = {
       visibility: {
         desktop: { position: "br", xOffset: 16, yOffset: 16 },
-        mobile: { position: "br", xOffset: 16, yOffset: 84 }
+        mobile: { position: "br", xOffset: 16, yOffset: document.querySelector(".store-bottom") ? 84 : 16 }
       }
     };
     api.onLoad = openChat;
