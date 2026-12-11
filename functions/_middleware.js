@@ -1,4 +1,4 @@
-const assets = '<link rel="stylesheet" href="/assets/home-support.css?v=3"><script defer src="/assets/support-chat.js?v=3"></script>';
+const assets = '<link rel="stylesheet" href="/assets/home-support.css?v=4"><script defer src="/assets/support-chat.js?v=4"></script>';
 
 const launcher = `<aside class="home-support" data-home-support data-floating-support aria-label="SKUNKLA support" hidden>
   <div class="home-support-panel home-support-feedback" hidden>
