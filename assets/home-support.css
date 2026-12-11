@@ -81,3 +81,7 @@
   .home-support { bottom: calc(84px + env(safe-area-inset-bottom)); }
   .home-support-panel { max-height: calc(100dvh - 172px - env(safe-area-inset-bottom)); }
 }
+
+.home-support-feedback p { margin: 8px 0; color: #22211d; }
+.home-support-feedback p:empty { display: none; }
+.home-support-feedback a { color: #594300; }
