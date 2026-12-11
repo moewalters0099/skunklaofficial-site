@@ -424,64 +424,23 @@ function renderCart(products, panel) {
   panel.querySelector("[data-cart-empty]").hidden = rows.length > 0;
   panel.querySelector("[data-checkout]").hidden = units === 0;
   panel.dataset.total = subtotal + fee;
-  const demoAmount = walletDemo && panel.querySelector("[data-wallet-amount]");
-  if (demoAmount) demoAmount.textContent = price(subtotal + fee);
 }
 
-const walletDemo = location.hostname === "wallet-checkout-preview.skunklaofficial.pages.dev";
-const testWallets = [
-  {
-    "name": "BTC",
-    "network": "Bitcoin Testnet",
-    "address": "mkZn4mKj1fKStAsvGdLaYbLbnWqQT3uJno"
-  },
-  {
-    "name": "ETH",
-    "network": "Ethereum Sepolia",
-    "address": "0x3edb639757a3915d5138505368dce773ce7c359c"
-  },
-  {
-    "name": "USDT",
-    "network": "Tron Nile (TRC-20 demo)",
-    "label": "Tron (TRC-20)",
-    "address": "TPoiiPeC7vomCMnFaWYqo8FBUHvp4k9Nbt"
-  },
-  {
-    "name": "USDT",
-    "network": "Ethereum Sepolia (ERC-20 demo)",
-    "label": "Ethereum (ERC-20)",
-    "address": "0x3edb639757a3915d5138505368dce773ce7c359c"
-  },
-  {
-    "name": "USDT",
-    "network": "Polygon Amoy (demo)",
-    "label": "Polygon PoS",
-    "address": "0x3edb639757a3915d5138505368dce773ce7c359c"
-  },
-  {
-    "name": "USDT",
-    "network": "Solana Devnet (demo)",
-    "label": "Solana",
-    "address": "HqyUY6b45QcECqMdZZA3G58XCSbLMW3TiCiStncpbxsz"
-  }
-];
-
 function showWallets(target, order) {
-  const title = make("h3", walletDemo ? "Test wallet options" : "Pay with crypto");
+  const title = make("h3", "Pay with crypto");
   const amount = make("strong", price(order.total));
   amount.dataset.walletAmount = "";
   const total = make("p", "Amount due (USD) ");
   total.append(amount);
   const view = make("div", "");
-  target.replaceChildren(title, total, make("p", walletDemo
-    ? "Staging demo. These test addresses are for checking the layout and QR codes. Do not send funds."
-    : "Confirm the network before sending. The QR code contains the receiving address. Use your wallet’s conversion for the USD amount due."), view);
+  target.replaceChildren(title, total, make("p", "Confirm the network before sending. The QR code contains the receiving address. Use your wallet’s conversion for the USD amount due."), view);
 
   const coins = new Map([
     ["BTC", "Bitcoin (BTC)"],
     ["ETH", "Ethereum (ETH)"],
     ["USDT", "Tether USD (USDT)"]
   ]);
+  const coinAliases = new Map([["BITCOIN", "BTC"], ["ETHEREUM", "ETH"], ["TETHER USD", "USDT"]]);
   function button(label, action, primary = false) {
     const control = make("button", label);
     control.type = "button";
@@ -502,7 +461,7 @@ function showWallets(target, order) {
     const controls = choices();
     let focus;
     for (const [coin, label] of coins) {
-      const wallets = order.wallets.filter((wallet) => wallet.name.trim().toUpperCase() === coin);
+      const wallets = order.wallets.filter((wallet) => (coinAliases.get(wallet.name.trim().toUpperCase()) ?? wallet.name.trim().toUpperCase()) === coin);
       if (!wallets.length) continue;
       const control = button(label, () => {
         if (coin === "USDT" || wallets.length > 1) chooseNetwork(coin, wallets);
@@ -534,13 +493,14 @@ function showWallets(target, order) {
   function showDetails(coin, wallet, goBack, backLabel) {
     const info = make("div", "");
     info.className = "checkout-wallet-info";
-    const network = make("h4", coins.get(coin) + " · " + wallet.network);
+    const networkName = coin === "BTC" && wallet.network === "BTC" ? "Bitcoin" : wallet.network;
+    const network = make("h4", coins.get(coin) + " · " + networkName);
     network.tabIndex = -1;
     const address = make("code", wallet.address);
     const image = make("img", "");
     image.width = 184;
     image.height = 184;
-    image.alt = coin + " receiving address QR code on " + wallet.network;
+    image.alt = coin + " receiving address QR code on " + networkName;
     const status = make("p", "");
     status.setAttribute("role", "status");
     try {
@@ -568,10 +528,6 @@ function showWallets(target, order) {
 
 function setupCart(products, panel) {
   const checkout = Boolean(document.querySelector("[data-checkout-page]"));
-  if (checkout && walletDemo && !cart.size) {
-    const sample = products.find((product) => product.sku === "STAGE-0-0");
-    if (sample && stockUnits(sample) > 0) cart.set(sample.id, 1);
-  }
   const summary = `
     <h2>Order summary</h2>
     <p data-cart-message role="status"></p>
@@ -628,12 +584,6 @@ function setupCart(products, panel) {
   if (!checkout) return;
   const form = panel.querySelector("[data-order-form]");
   const result = panel.querySelector("[data-order-result]");
-  if (walletDemo) {
-    form.onsubmit = (event) => event.preventDefault();
-    panel.querySelector("[data-checkout]").replaceChildren(make("p", "Staging preview. Order submission is disabled."));
-    showWallets(panel.querySelector("[data-wallets]"), { total: Number(panel.dataset.total), wallets: testWallets });
-    return;
-  }
   let orderId;
   form.onsubmit = async (event) => {
     event.preventDefault();
