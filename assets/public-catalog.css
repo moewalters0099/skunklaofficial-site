@@ -111,3 +111,99 @@
   .product-card .category-cart-action{opacity:0;pointer-events:none}
   .product-card:hover .category-cart-action,.product-card:focus-within .category-cart-action{opacity:1;pointer-events:auto}
 }
+
+/* Match Shop cards without applying the shop header or filters to product pages. */
+@media (max-width: 600px) {
+  .product-related-grid { gap:28px 16px; }
+  .product-related-grid .product-card-actions {display:none;}
+  .product-related-grid .product-card {
+    position: relative;
+    padding: 0;
+    border: 0;
+    gap: 6px;
+  }
+
+  .product-related-grid .product-card-link {
+    display: block;
+    width: 100%;
+  }
+
+  .product-related-grid img {
+    border-radius: 0;
+    background: #fff;
+  }
+
+  .product-related-grid .product-card h2 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 14px;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  .product-related-grid .flower-product-category {
+    display: block;
+    margin: 13px 0 5px;
+    color: #666;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .product-related-grid .flower-badge {
+    position: absolute;
+    top: 10px;
+    left: 9px;
+    padding: 5px 9px;
+    border-radius: 30px;
+    background: #db2525;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .product-related-grid .flower-badge.is-new {
+    background: #67529e;
+  }
+
+  .product-related-grid .product-card p {
+    color: #087c98;
+    font-size: 15px;
+  }
+
+  .product-related-grid .product-card p:has(del) {
+    color: #c71c23;
+  }
+
+  .product-related-grid .product-card.is-cart-open {
+    z-index: 1;
+    outline: 1px solid #151515;
+    outline-offset: 8px;
+    border-radius: 2px;
+  }
+
+  .product-related-grid .product-card .category-cart-action {
+    display: none;
+  }
+
+  .product-related-grid .product-card:is(.is-cart-open, :has(.product-card-link:focus-visible), :has(.category-cart-action :focus-visible)) .category-cart-action {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .product-related-grid .product-card .category-cart-action :is(button, a) {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #f2f2f2;
+    color: #151515;
+    text-align: center;
+  }
+}
