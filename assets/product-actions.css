@@ -24,3 +24,36 @@
 .product-card-actions{z-index:2;top:.65rem;right:.65rem;gap:.45rem}
 .product-card-actions button{display:grid;place-items:center;width:2.5rem;height:2.5rem;color:#292929;border-color:#efefef;box-shadow:0 1px 4px #0001}
 .product-card-actions svg{width:1.1rem;height:1.1rem}
+
+/* Keep the zoom inside each image without changing the card or its tap targets. */
+@media (prefers-reduced-motion: no-preference) {
+  .store-promos a, .store-tiles a, .store-card-media, .product-card-link, #store-slide > a {
+    overflow: clip;
+  }
+  .store-promos a { border-radius: 5px; }
+  #store-slide > a:not([hidden]) { display: block; position: relative; }
+  :is(.store-promos, .store-tiles, .store-card-media, .product-card-link) img,
+  #store-slide > a > :is(img, .weekly-note) {
+    scale: var(--store-zoom, 1);
+    transition: scale 380ms cubic-bezier(.22,.61,.36,1), clip-path 380ms cubic-bezier(.22,.61,.36,1);
+  }
+  /* Crop back to the photo edge above the product title. */
+  .product-card-link img, .store-tiles a img { clip-path: inset(var(--photo-crop, 0%)); }
+  @media (hover:hover) and (pointer:fine) {
+    :is(.store-product-shell, .product-card, .store-tiles a):hover {
+      --store-zoom: 1.08;
+      --photo-crop: 3.704%;
+    }
+    .store-promos a:hover { --store-zoom: 1.045; }
+    #store-slide > a:hover { --store-zoom: 1.025; }
+  }
+  @media (hover:none), (pointer:coarse) {
+    .store-product-shell.show-cart-action, .product-card.is-cart-open,
+    :is(.store-product-card, .product-card-link, .store-tiles a):active {
+      --store-zoom: 1.055;
+      --photo-crop: 2.607%;
+    }
+    .store-promos a:active { --store-zoom: 1.035; }
+    #store-slide > a:active { --store-zoom: 1.02; }
+  }
+}
