@@ -44,6 +44,35 @@ const launcher = `<aside class="home-support" data-home-support data-floating-su
   </button>
 </aside>`;
 
+const contactBar = `<div class="public-channel-bar">
+  <span>Pay securely via Crypto Currencies only</span><strong>New products added every week at SKUNKLA Official</strong>
+  <nav aria-label="Contact channels"><a href="https://signal.me/#eu/8XXzdWJToxN0ODM6aFbdc1L-tiFlsJLUzh_gIi105iJSDX9oMRRLI7dYgXH86Oyo"><img src="https://skunkla.com/wp-content/uploads/2026/06/SIGNAL-ICON.png" alt="" width="28" height="28"> Signal</a><a href="https://t.me/skunksupportla"><img src="https://skunkla.com/wp-content/uploads/2026/06/TELEGRAM-ICON.png" alt="" width="28" height="28"> Telegram</a><a href="https://tatohome.org/Skunktouchdowns"><img src="/assets/contact/tato-talk.png" alt="" width="28" height="28" style="filter:grayscale(1) brightness(.72) contrast(4) invert(1)"> Tato Talk</a></nav>
+</div>`;
+const channelStyles = `<style>
+.public-channel-bar { display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center; min-height:72px; background:#000; color:#fff; padding:12px clamp(16px,4vw,52px); font:500 14px/1.2 GeneralSans,Arial,sans-serif; }
+.public-channel-bar strong { letter-spacing:.4px; }
+.public-channel-bar nav { display:flex; justify-content:flex-end; gap:26px; align-items:center; }
+.public-channel-bar nav a { display:inline-flex; align-items:center; gap:8px; font-weight:600; white-space:nowrap; text-decoration:none; color:inherit; }
+.public-channel-bar nav img { display:block; width:auto; height:28px; filter:invert(1); }
+@media (max-width:991px) {
+  .public-channel-bar nav { gap:14px; }
+}
+@media (max-width:800px) {
+  .public-channel-bar { grid-template-columns:1fr 1fr; gap:8px; padding:10px 12px; font-size:12px; }
+  .public-channel-bar nav { grid-column:1/-1; justify-content:center; gap:24px; flex-wrap:wrap; border-top:1px solid #ffffff40; padding-top:8px; }
+}
+@media (max-width:600px) {
+  .public-channel-bar > :is(span,strong) { display:none; }
+  .public-channel-bar { grid-template-columns:minmax(0,1fr); padding:12px 10px; }
+  .public-channel-bar nav { gap:clamp(8px,3.5vw,15px); border:0; padding:0; font-size:clamp(11px,3.6vw,14px); }
+  .public-channel-bar nav a { gap:clamp(4px,2vw,8px); }
+  .public-channel-bar nav img { height:clamp(22px,7.2vw,28px); }
+}
+
+
+.public-channel-bar { box-sizing:border-box; width:100%; }
+</style>`;
+
 const excluded = new Set(["admin", "api", "assets", "cms"]);
 const home = new Set(["/", "/index", "/index.html"]);
 
@@ -63,10 +92,20 @@ export async function onRequest({ request, next, env }) {
 
   const productPage = pathname === "/product" || pathname === "/product.html";
   const canonical = productPage ? await productCanonical(url, env) : null;
+  let hasBanner = false;
+  const insertBanner = {
+    element(el) {
+      if (!hasBanner) el.before(contactBar, { html: true });
+      hasBanner = true;
+    }
+  };
   return new HTMLRewriter()
+    .on(".store-announcement", { element() { hasBanner = true; } })
+    .on("header", insertBanner)
+    .on("main", insertBanner)
     .on("head", {
       element(head) {
-        head.append(assets, { html: true });
+        head.append(assets + channelStyles, { html: true });
         if (canonical) {
           head.append(`<link rel="canonical" href="${canonical}">`, { html: true });
         }
