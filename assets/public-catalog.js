@@ -129,6 +129,28 @@ function renderCartAction(product, href) {
   return action;
 }
 
+function phoneCardGrid(grid) {
+  const phone = matchMedia("(max-width: 600px)");
+  const close = (event) => {
+    for (const card of grid.querySelectorAll(".is-cart-open")) {
+      if (!card.contains(event.target)) card.classList.remove("is-cart-open");
+    }
+  };
+  document.addEventListener("click", close);
+  phone.addEventListener("change", () => close({ target: null }));
+  return phone;
+}
+
+function enableCardPreview(card, phone) {
+  const link = card.querySelector(".product-card-link");
+  link.addEventListener("click", (event) => {
+    if (!phone.matches || event.detail === 0 || event.defaultPrevented || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || card.classList.contains("is-cart-open")) return;
+    event.preventDefault();
+    card.classList.add("is-cart-open");
+  });
+}
+
 function showCatalog(products, grid) {
   window.storeProductActions?.mount(products, grid);
   const requestedCategory = new URLSearchParams(location.search).get("category");
@@ -176,14 +198,7 @@ function showCatalog(products, grid) {
   if (category === "wax") listings.sort((a, b) => a.name.localeCompare(b.name));
   let matches = grid.hasAttribute("data-featured") ? listings.slice(0, 6) : listings;
   const count = document.querySelector(".catalog-count");
-  const phone = grid.hasAttribute("data-mobile-shop") && matchMedia("(max-width: 600px)");
-  if (phone) {
-    document.addEventListener("click", (event) => {
-      for (const card of grid.querySelectorAll(".is-cart-open")) {
-        if (!card.contains(event.target)) card.classList.remove("is-cart-open");
-      }
-    });
-  }
+  const phone = grid.hasAttribute("data-mobile-shop") && phoneCardGrid(grid);
   const newProducts = new Set((grid.dataset.flowerNew ?? "").split(" "));
   const rank = new Map((grid.dataset.flowerOrder ?? "").split(" ").map((id, index) => [id, index]));
   if (categoryPage) {
@@ -344,14 +359,7 @@ function showCatalog(products, grid) {
     const actions = window.storeProductActions?.controls(product);
     if (actions) card.append(actions);
     card.append(renderCartAction(product, link.href));
-    if (phone) {
-      link.addEventListener("click", (event) => {
-        if (!phone.matches || event.detail === 0 || event.defaultPrevented || event.metaKey || event.ctrlKey ||
-            event.shiftKey || event.altKey || card.classList.contains("is-cart-open")) return;
-        event.preventDefault();
-        card.classList.add("is-cart-open");
-      });
-    }
+    if (phone) enableCardPreview(card, phone);
     return card;
   }
   if (phone) configurePhoneShop();
@@ -801,8 +809,11 @@ async function showProduct(products, root) {
     Number(b.subcategory === product.subcategory) - Number(a.subcategory === product.subcategory)
   ).slice(0, 5);
   window.storeProductActions?.mount(products, root);
-  related.querySelector(".product-related-grid").append(...matches.map(item => {
+  const relatedGrid = related.querySelector(".product-related-grid");
+  const relatedPhone = phoneCardGrid(relatedGrid);
+  relatedGrid.append(...matches.map(item => {
     const card = buildProductCard(item, true);
+    enableCardPreview(card, relatedPhone);
     const actions = window.storeProductActions?.controls(item);
     if (actions) card.append(actions);
     card.append(renderCartAction(item, card.querySelector(".product-card-link").href));
