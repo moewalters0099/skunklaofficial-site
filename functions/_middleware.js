@@ -73,6 +73,59 @@ const channelStyles = `<style>
 .public-channel-bar { box-sizing:border-box; width:100%; }
 </style>`;
 
+const gateStyle = `<style>
+html.age-locked, html.age-locked body {overflow:hidden!important; overscroll-behavior:none}
+.age-locked [data-home-support] {visibility:hidden!important}
+#age-check {position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(90vw,440px);max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:34px 22px;border:0;border-radius:12px;background:#000;color:white;text-align:center;box-shadow:0 12px 35px #0006;font:500 18px/1.5 GeneralSans,Arial,sans-serif}
+#age-check::backdrop {background:rgba(15,15,15,.94)}
+#age-check img {display:block;width:80%;height:auto;margin:-10px auto 18px;filter:brightness(0) invert(1)}
+#age-check p {margin:0;font:inherit;color:inherit}
+#age-check button {display:block;box-sizing:border-box;width:100%;border:0;border-radius:8px;min-height:46px;padding:10px;margin:28px 0 0;background:#f8ce0e;color:black;font:700 17px/1.3 GeneralSans,Arial,sans-serif;cursor:pointer}
+#age-check button+button {background:#999;color:white;margin-top:16px}
+#age-check button:focus-visible {outline:2px solid white;outline-offset:4px}
+</style>`;
+
+const gate = `<dialog id="age-check" aria-labelledby="age-question" closedby="none">
+  <img src="/assets/skunk-logo-black.svg" width="3213" height="944" alt="SKUNKLA">
+  <p id="age-question" role="status" tabindex="-1" autofocus>Please confirm you are 21 years of age or older.</p>
+  <div><button type="button">YES</button><button type="button">NO</button></div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('age-check');
+  const key = 'skunkla-age-21';
+  const page = document.documentElement;
+  const [yes, no] = dialog.querySelectorAll('button');
+  let choice;
+  function sync() {
+    try { choice = sessionStorage.getItem(key) || choice; } catch {}
+    if (choice === 'yes') {
+      page.classList.remove('age-locked');
+      if (dialog.open) dialog.close();
+      return;
+    }
+    page.classList.add('age-locked');
+    if (!dialog.open) dialog.showModal();
+    if (choice === 'no') {
+      const message = dialog.querySelector('p');
+      message.textContent = 'You must be 21 years of age or older to enter this site.';
+      dialog.querySelector('div').hidden = true;
+      message.focus();
+    }
+  }
+  function respond(value) {
+    choice = value;
+    try { sessionStorage.setItem(key, choice); } catch {}
+    sync();
+  }
+  dialog.addEventListener('cancel', e => e.preventDefault());
+  yes.onclick = () => respond('yes');
+  no.onclick = () => respond('no');
+  sync();
+  window.addEventListener('pageshow', sync);
+})();
+</script>`;
+
 const excluded = new Set(["admin", "api", "assets", "cms"]);
 const home = new Set(["/", "/index", "/index.html"]);
 
@@ -85,7 +138,7 @@ export async function onRequest({ request, next, env }) {
     return productSitemap(request, response, env);
   }
   const group = pathname.slice(1).split(/[/.]/, 1)[0].toLowerCase();
-  if (request.method !== "GET" || !response.ok || home.has(pathname) || excluded.has(group) ||
+  if (request.method !== "GET" || !response.ok || excluded.has(group) ||
       !response.headers.get("Content-Type")?.toLowerCase().includes("text/html")) {
     return response;
   }
@@ -99,7 +152,11 @@ export async function onRequest({ request, next, env }) {
       hasBanner = true;
     }
   };
-  return new HTMLRewriter()
+  const html = new HTMLRewriter()
+    .on("head", { element(head) { head.append(gateStyle, { html: true }); } })
+    .on("body", { element(body) { body.prepend(gate, { html: true }); } });
+  if (home.has(pathname)) return html.transform(response);
+  return html
     .on(".store-announcement", { element() { hasBanner = true; } })
     .on("header", insertBanner)
     .on("main", insertBanner)
