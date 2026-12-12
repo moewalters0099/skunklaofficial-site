@@ -87,6 +87,13 @@ function buildProductCard(product, showCategory, isNew = false) {
   return card;
 }
 
+function updateCartCounts() {
+  const total = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
+  for (const badge of document.querySelectorAll("[data-mobile-cart-count], .store-cart-count")) {
+    badge.textContent = total;
+  }
+}
+
 function renderCartAction(product, href) {
   const action = make("div", "");
   action.className = "category-cart-action";
@@ -346,12 +353,7 @@ function showCatalog(products, grid) {
     });
     if (phone.matches) renderPhone();
   }
-  function updateCartCounts() {
-    const total = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
-    for (const badge of document.querySelectorAll("[data-mobile-cart-count], .store-cart-count")) {
-      badge.textContent = total;
-    }
-  }
+
 
   function renderCard(product) {
     const card = buildProductCard(product, true, newProducts.has(product.id));
