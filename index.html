@@ -7,7 +7,7 @@
     height: 100%;
     pointer-events: none;
   }
-  .weekly-zoom {
+  .weekly-static {
     position: absolute;
     left: 43%;
     top: 61%;
@@ -16,19 +16,9 @@
     min-height: 44px;
     border: 0;
     background: transparent;
-    cursor: zoom-in;
+    cursor: default;
   }
-  #store-slide > a[hidden] + .weekly-zoom { display: none; }
-  #weekly-details {
-    width: min(92vw, 550px);
-    padding: 0;
-    border: none;
-    background: #c8e9fa;
-    text-align: center;
-  }
-  #weekly-details::backdrop { background: #0007; }
-  #weekly-details img { width: 100%; display: block; }
-  #weekly-details button { padding: 10px 24px; margin: 8px; }
+  #store-slide > a[hidden] + .weekly-static { display: none; }
 </style>
 </head>
 <body class="store-home-page"><a class="skip-link" href="#main">Skip to content</a>
@@ -73,7 +63,7 @@
     </g>
   </svg>
 </a>
-<span class="weekly-zoom"><button style="width:100%;height:100%;background:transparent;border:none;cursor:zoom-in" type="button" popovertarget="weekly-details" aria-label="Enlarge weekly contact handles"></button></span>
+<span class="weekly-static" role="img" aria-label="Signal @SKUNKORDERS.32, Telegram @skunksupportla, Tato Talk @Skunktouchdowns"></span>
 <a href="#popular-categories" hidden><img src="https://skunkla.com/wp-content/uploads/2026/06/MAIN-BANNER.png" alt="SKUNKLA shop banner"></a>
 <button type="button" class="store-slide-arrow" data-slide-step="-1" aria-label="Previous banner">‹</button>
 <button type="button" class="store-slide-arrow" data-slide-step="1" aria-label="Next banner">›</button>
@@ -107,10 +97,7 @@
 </section>
 </div>
 </main>
-<div popover id="weekly-details">
-  <img src="/assets/weekly-contacts.svg" alt="Signal @SKUNKORDERS.32, Telegram @skunksupportla, Tato Talk @Skunktouchdowns">
-  <button type="button" popovertarget="weekly-details" popovertargetaction="hide">Close</button>
-</div>
+
 <footer class="store-footer">
   <section class="store-benefits" aria-label="Shopping information"><div class="store-benefits-inner">
     <div class="store-benefit"><span class="store-benefit-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M55.7 199.7L96 240l48 0 48 48 0 64 32 32 0 64 64 0 0-48 64-64 0-80-128 0-32-32 0-32 80 0 0-32-32-32 0-16 32-32 0-31.4c-5.3-.4-10.6-.6-16-.6C160.6 48 80.3 112.2 55.7 199.7zM464 256c0-36.9-9.6-71.5-26.4-101.6L400 192l0 80 63.4 0c.4-5.3 .6-10.6 .6-16zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"></path></svg></span><div><strong>Discreet Shipping</strong><small>Every order is handled with care</small></div></div>
