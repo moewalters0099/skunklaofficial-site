@@ -217,3 +217,28 @@
     },
   };
 })();
+
+// Some touch browsers activate links only on release. Show feedback on press
+// without capturing the pointer or interfering with swipes and two-tap links.
+(() => {
+  let pressed;
+  function release() {
+    if (!pressed) return;
+    pressed.style.removeProperty("--store-zoom");
+    pressed.style.removeProperty("--photo-crop");
+    pressed = null;
+  }
+  document.addEventListener("pointerdown", event => {
+    release();
+    if (!event.isPrimary || event.pointerType !== "touch") return;
+    const link = event.target.closest(".store-promos a, .store-tiles a, .store-product-card, .product-card-link, #store-slide > a");
+    if (!link) return;
+    pressed = link;
+    const zoom = link.closest("#store-slide") ? 1.02 : link.closest(".store-promos") ? 1.035 : 1.055;
+    link.style.setProperty("--store-zoom", zoom);
+    link.style.setProperty("--photo-crop", (50 - 50 / zoom) + "%");
+  }, { passive: true, capture: true });
+  for (const type of ["pointerup", "pointercancel", "scroll", "blur"]) {
+    window.addEventListener(type, release, { passive: true, capture: true });
+  }
+})();
